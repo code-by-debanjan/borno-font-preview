@@ -26,6 +26,8 @@ pub fn run() {
             db::list_font_records,
             db::read_stored_font,
             db::save_settings,
+            db::save_preferences,
+            db::load_preferences,
             db::load_settings,
             toolchain_status,
             commands::pick_font_files,

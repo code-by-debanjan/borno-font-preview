@@ -131,3 +131,7 @@ p { color: var(--text-dim); line-height: 1.7; }
 .font-chip .chip { padding-right: 30px; }
 .chip-remove { position: absolute; right: 6px; border: 0; border-radius: 50%; background: var(--panel-2); color: var(--text); width: 20px; height: 20px; padding: 0; opacity: 0; }
 .font-chip:hover .chip-remove, .font-chip:focus-within .chip-remove { opacity: 1; }
+.sample-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.samples p { font-size: .923rem; }
+select { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--border); padding: 8px; border-radius: 8px; }
+select:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }

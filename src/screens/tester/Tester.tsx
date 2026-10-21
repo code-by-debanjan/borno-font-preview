@@ -4,6 +4,7 @@ import { LoadFontButton } from "../../components/LoadFontButton";
 import { ControlsTab } from "./components/ControlsTab";
 import { DisplayBox } from "./components/DisplayBox/DisplayBox";
 import { InfoTab } from "./components/InfoTab";
+import { SampleTexts } from "./components/SampleTexts";
 
 export function Tester() {
   const font = useFonts((state) => state.font);
@@ -38,6 +39,7 @@ export function Tester() {
         <h1>Tester</h1>
         <DisplayBox key={font.id} font={font} />
         <p className="display-hint">Type or paste plain text above. Your font stays local.</p>
+        <SampleTexts font={font} />
       </section>
       <aside className="side-panel" aria-label="Font controls and information">
         <div className="panel-tabs" role="tablist" aria-label="Font panel">

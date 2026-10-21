@@ -9,6 +9,7 @@ import { useDisplayStyle } from "./useDisplayStyle";
 export function DisplayBox({ font }: { font: FontAsset }) {
   const text = useDisplayText((state) => state.byFont[font.id] ?? font.displayName);
   const setText = useDisplayText((state) => state.setText);
+  const language = useDisplayText((state) => state.languageByFont[font.id] ?? "und");
   const settings = useTypography((state) => state.byFont[font.id] ?? DEFAULT_TYPOGRAPHY);
   const setBoxTheme = useTypography((state) => state.setBoxTheme);
   const [scrollTop, setScrollTop] = useState(0);
@@ -27,6 +28,7 @@ export function DisplayBox({ font }: { font: FontAsset }) {
         {guides && <GuideLines positions={guides} scrollTop={scrollTop} />}
         <textarea
           className="display-input" aria-label="Display text"
+          lang={language}
           style={textStyle} value={text} spellCheck={false}
           onChange={(event) => setText(font.id, event.currentTarget.value)}
           onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}

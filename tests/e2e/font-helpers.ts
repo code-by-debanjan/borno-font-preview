@@ -20,7 +20,9 @@ export async function mockPicker(page: Page, fixture: string | number[] | string
     Object.defineProperty(window, "__TAURI_INTERNALS__", { value: {
       metadata: { currentWindow: { label: "main" }, currentWebview: { label: "main" } },
       transformCallback: () => 1,
-      invoke: async (command: string, args?: { hash?: string; bytes?: number[]; record?: { id: string }; id?: string; settings?: unknown }) => {
+      invoke: async (command: string, args?: { hash?: string; bytes?: number[]; record?: { id: string }; id?: string; settings?: unknown; value?: string }) => {
+        if (command === "load_preferences") return localStorage.getItem("preferences");
+        if (command === "save_preferences") { localStorage.setItem("preferences", args?.value || ""); return; }
         if (command === "plugin:event|listen") return 1;
         if (command === "list_font_records") {
           const order: string[] = JSON.parse(localStorage.getItem("font-order") || "[]");

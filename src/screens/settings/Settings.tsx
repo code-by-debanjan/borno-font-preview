@@ -3,9 +3,12 @@ import { useTheme } from "../../core/theme/theme";
 import { useState } from "react";
 import { clearFontCache } from "../../data/fontApi";
 import { Chip } from "../../components/Chip";
+import { SAMPLE_TEXTS } from "../../data/sampleTexts";
+import { usePreferences } from "../../state/preferences";
 
 export function Settings() {
   const { theme, setTheme } = useTheme();
+  const { sampleLanguage, setSampleLanguage } = usePreferences();
   const [cacheStatus, setCacheStatus] = useState("");
   const [cacheError, setCacheError] = useState("");
   async function clearCache() {
@@ -24,6 +27,11 @@ export function Settings() {
           onChange={(light) => setTheme(light ? "light" : "dark")} />
       </div>
       <p>Borno works offline. No telemetry, ads, or system-wide font installation.</p>
+      <label className="settings-row">Default sample language
+        <select value={sampleLanguage} onChange={(event) => setSampleLanguage(event.currentTarget.value)}>
+          {SAMPLE_TEXTS.map((sample) => <option key={sample.language} value={sample.language}>{sample.label}</option>)}
+        </select>
+      </label>
       <Chip onClick={clearCache}>Clear cache</Chip>
       <p role="status">{cacheStatus}</p>
       {cacheError && <p role="alert">{cacheError}</p>}

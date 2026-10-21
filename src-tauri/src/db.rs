@@ -29,6 +29,28 @@ pub fn delete_font_record(
 
 pub struct Database(pub Mutex<Connection>);
 
+#[tauri::command]
+pub fn save_preferences(db: State<'_, Database>, value: String) -> Result<(), String> {
+    if value.len() > 4096 {
+        return Err("Preferences exceed size limit".into());
+    }
+    serde_json::from_str::<serde_json::Value>(&value).map_err(|e| e.to_string())?;
+    db.0.lock().map_err(|_| "Database unavailable")?
+        .execute("INSERT INTO preferences VALUES ('app',?1) ON CONFLICT(key) DO UPDATE SET value=excluded.value", [value])
+        .map(|_| ()).map_err(|e| format!("Cannot save preferences: {e}"))
+}
+
+#[tauri::command]
+pub fn load_preferences(db: State<'_, Database>) -> Result<Option<String>, String> {
+    db.0.lock()
+        .map_err(|_| "Database unavailable")?
+        .query_row("SELECT value FROM preferences WHERE key='app'", [], |r| {
+            r.get(0)
+        })
+        .optional()
+        .map_err(|e| format!("Cannot restore preferences: {e}"))
+}
+
 #[derive(Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FontRecord {

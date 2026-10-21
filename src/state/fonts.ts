@@ -40,9 +40,11 @@ export const useFonts = create<FontState>((set, get) => ({
       unregisterFont(id);
       const typography = { ...useTypography.getState().byFont };
       const text = { ...useDisplayText.getState().byFont };
+      const languages = { ...useDisplayText.getState().languageByFont };
       delete typography[id]; delete text[id];
+      delete languages[id];
       useTypography.setState({ byFont: typography });
-      useDisplayText.setState({ byFont: text });
+      useDisplayText.setState({ byFont: text, languageByFont: languages });
     } catch (error) {
       set({ error: `Could not delete font: ${String(error)}` });
     } finally { set({ removing: null }); }
