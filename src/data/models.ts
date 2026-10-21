@@ -3,8 +3,9 @@ export interface FontAsset {
   familyKey: string;
   displayName: string;
   fileName: string;
-  originalType: "ttf" | "otf";
+  originalType: "ttf" | "otf" | "woff" | "woff2";
   bytes: Uint8Array<ArrayBuffer>;
+  sfnt?: Uint8Array<ArrayBuffer>;
 }
 
 export interface TypographySettings {

@@ -1,9 +1,9 @@
-import init, { add, decoder_table_count, sniff, FontType } from "../../crates/borno-core/pkg/borno_core";
+import init, { add, decoder_table_count, sniff, FontType, to_sfnt } from "../../crates/borno-core/pkg/borno_core";
 
 let ready: Promise<unknown> | undefined;
 
 export async function getCore() {
   ready ??= init();
   await ready;
-  return { add, decoder_table_count, sniff, FontType };
+  return { add, decoder_table_count, sniff, FontType, to_sfnt };
 }

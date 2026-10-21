@@ -38,6 +38,11 @@ unselected paths. This helper targets only that process's "Load a font" dialog.
 
 ## Font loading (scenario 1)
 
+Scenario 3 adds WOFF/WOFF2 rendering and Rust decoding for metadata, cached by
+SHA-256 in app-data. A cache hit logs only a generic diagnostic (no text/bytes).
+Compressed and decoded fonts are limited to 64 MiB; malformed containers return
+an explicit error. TTC collections remain unsupported.
+
 Choose **Load font** in the desktop app. TTF and OTF are detected by their bytes,
 not extensions; WOFF/WOFF2 and TTC show explicit not-yet-supported messages.
 Files are never installed system-wide. The current single-font session is

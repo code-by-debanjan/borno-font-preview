@@ -1,7 +1,13 @@
 use wasm_bindgen::prelude::*;
 
+pub mod container;
 pub mod decoder_spike;
 pub mod sniff;
+
+#[wasm_bindgen]
+pub fn to_sfnt(bytes: &[u8]) -> Result<Vec<u8>, String> {
+    container::to_sfnt(bytes).map_err(|error| error.to_string())
+}
 
 #[wasm_bindgen]
 pub fn add(a: u32, b: u32) -> u32 {

@@ -10,6 +10,13 @@
 
 ## Implementation record
 
+Continuation: M2–M5 (3–10, 14, 15) use the same validate/commit/push process,
+without CI. Scenarios 11–13 remain outside the approved build.
+
+| Continuation | Result |
+|---|---|
+| 3 | WOFF/WOFF2 render from original bytes; bounded Rust SFNT decoding with typed errors, native hash-keyed cache and cache-hit diagnostics. Rust and four-format browser checks pass. |
+
 Requested delivery: **Phase 0 = M0**, **Phase A = M1 (scenarios 0–2)**.
 Each scenario is validated locally, committed with `[skip ci]`, and pushed before
 the next begins. CI implementation is explicitly deferred; no workflows are added.

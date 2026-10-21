@@ -9,6 +9,8 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .manage(commands::SelectedFonts::default())
         .invoke_handler(tauri::generate_handler![
+            cache::cache_get,
+            cache::cache_put,
             toolchain_status,
             commands::pick_font_files,
             commands::read_font_file
@@ -16,4 +18,5 @@ pub fn run() {
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
+mod cache;
 mod commands;

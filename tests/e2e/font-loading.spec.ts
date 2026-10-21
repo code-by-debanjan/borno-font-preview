@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { loadFont, mockPicker } from "./font-helpers";
 
-for (const file of ["NotoSans.ttf", "SourceSerif4-Regular.otf"]) {
+for (const file of ["NotoSans.ttf", "SourceSerif4-Regular.otf", "noto-sans-latin-400-normal.woff", "noto-sans-latin-400-normal.woff2"]) {
   test(`native pipeline registers and renders ${file}`, async ({ page }) => {
     await mockPicker(page, file);
     await loadFont(page);
@@ -24,8 +24,8 @@ test("sniffs bytes instead of trusting the extension", async ({ page }) => {
 
 for (const [name, bytes, error] of [
   ["garbage", [1, 2, 3, 4], "Unrecognized font format"],
-  ["WOFF", [119, 79, 70, 70], "WOFF and WOFF2 loading arrives in scenario 3"],
-  ["WOFF2", [119, 79, 70, 50], "WOFF and WOFF2 loading arrives in scenario 3"],
+  ["WOFF", [119, 79, 70, 70], "truncated WOFF header"],
+  ["WOFF2", [119, 79, 70, 50], "truncated WOFF header"],
   ["collection", [116, 116, 99, 102], "TrueType collections are not supported"],
   ["damaged TTF", [0, 1, 0, 0], "Could not load"],
 ] as const) {

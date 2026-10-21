@@ -158,6 +158,7 @@ dependencies = [
 name = "borno"
 version = "0.1.0"
 dependencies = [
+ "borno-core",
  "serde",
  "serde_json",
  "tauri",

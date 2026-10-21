@@ -24,22 +24,27 @@ export async function loadFiles(paths: string[]): Promise<FontAsset | null> {
   const bytes = new Uint8Array(await invoke<ArrayBuffer>("read_font_file", { path }));
   const core = await getCore();
   const kind = core.sniff(bytes);
-  if (kind === core.FontType.Woff || kind === core.FontType.Woff2) {
-    throw new Error("WOFF and WOFF2 loading arrives in scenario 3. Choose a .ttf or .otf font for now.");
-  }
   if (kind === core.FontType.Collection) {
     throw new Error("TrueType collections are not supported. Choose a standalone .ttf or .otf font.");
   }
-  if (kind !== core.FontType.TrueType && kind !== core.FontType.OpenType) {
-    throw new Error("Unrecognized font format. Try a valid .ttf or .otf font file.");
+  if (kind === core.FontType.Unknown) {
+    throw new Error("Unrecognized font format. Try a valid .ttf, .otf, .woff or .woff2 font file.");
   }
   const fileName = path.split(/[\\/]/).pop() || "font";
   const id = await contentHash(bytes);
+  let sfnt = bytes;
+  const compressed = kind === core.FontType.Woff || kind === core.FontType.Woff2;
+  if (compressed) {
+    const cached = new Uint8Array(await invoke<ArrayBuffer>("cache_get", { hash: id }));
+    sfnt = cached.length ? cached : new Uint8Array(core.to_sfnt(bytes));
+    if (!cached.length) await invoke("cache_put", { hash: id, bytes: Array.from(sfnt) });
+  }
   const asset: FontAsset = {
     id, familyKey: familyKey(fileName, id), fileName,
     displayName: fileName.replace(/\.[^.]+$/, ""),
-    originalType: kind === core.FontType.TrueType ? "ttf" : "otf",
-    bytes,
+    originalType: kind === core.FontType.TrueType ? "ttf" : kind === core.FontType.OpenType ? "otf" :
+      kind === core.FontType.Woff ? "woff" : "woff2",
+    bytes, sfnt,
   };
   asset.familyKey = await registerFont(asset);
   return asset;
