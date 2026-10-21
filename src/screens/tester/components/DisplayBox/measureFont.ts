@@ -1,10 +1,10 @@
 import type { FontMetrics } from "./guideMath";
 import type { FontMetadata } from "../../../../data/models";
 
-export function measureFont(familyKey: string, fontSize: number, metadata?: FontMetadata): FontMetrics {
+export function measureFont(familyKey: string, fontSize: number, metadata?: FontMetadata, weight = 400): FontMetrics {
   const context = document.createElement("canvas").getContext("2d");
   if (!context) throw new Error("This webview cannot measure font metrics.");
-  context.font = `${fontSize}px "${familyKey}"`;
+  context.font = `${weight} ${fontSize}px "${familyKey}"`;
   context.textBaseline = "alphabetic";
   const full = context.measureText("Hg");
   const cap = context.measureText("H");

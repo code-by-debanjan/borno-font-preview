@@ -1,6 +1,8 @@
 import { SegmentedControl } from "../../../components/SegmentedControl";
 import { DEFAULT_TYPOGRAPHY, useTypography } from "../../../state/typography";
 import { useFonts } from "../../../state/fonts";
+import { PillSwitch } from "../../../components/PillSwitch";
+import { FEATURE_LABELS } from "../../../core/utils/typography";
 
 interface SliderProps {
   label: string;
@@ -36,6 +38,7 @@ export function ControlsTab({ fontId }: { fontId: string }) {
   const font = useFonts((state) => state.font);
   const settings = useTypography((state) => state.byFont[fontId] ?? DEFAULT_TYPOGRAPHY);
   const update = useTypography((state) => state.update);
+  const featureTags = font?.metadata?.featureTags.filter((tag) => FEATURE_LABELS[tag] || /^(ss|cv)\d{2}$/.test(tag)) ?? [];
   return (
     <div className="controls">
       <section aria-labelledby="type-controls">
@@ -63,8 +66,26 @@ export function ControlsTab({ fontId }: { fontId: string }) {
         <ColorSwatch label="Background colour" value={settings.background}
           onChange={(background) => update(fontId, { background })} />
       </section>
+      {featureTags.length > 0 && <section aria-label="OpenType features">
+        <h2>OpenType</h2>
+        {featureTags.map((tag) => <div className="feature-row" key={tag}>
+          <span>{FEATURE_LABELS[tag] || tag} <span className="feature-tag">{tag}</span></span>
+          <PillSwitch label={`OpenType ${tag}`} checked={settings.enabledFeatures.includes(tag)}
+            onChange={(enabled) => update(fontId, {
+              enabledFeatures: enabled ? [...settings.enabledFeatures, tag] : settings.enabledFeatures.filter((value) => value !== tag),
+              disabledFeatures: enabled ? settings.disabledFeatures.filter((value) => value !== tag) : [...settings.disabledFeatures, tag],
+            })} />
+        </div>)}
+      </section>}
       {font?.metadata?.isVariable && <section aria-label="Variable axes"><h2>Variable axes</h2>
-        <p>Axis controls arrive in scenario 10.</p></section>}
+        {font.metadata.axes.map((axis) => <Slider key={axis.tag} label={`Axis ${axis.tag}`}
+          value={settings.variableAxisValues[axis.tag] ?? axis.default}
+          min={axis.min} max={axis.max} step={Math.max((axis.max - axis.min) / 1000, 0.01)}
+          readout={(settings.variableAxisValues[axis.tag] ?? axis.default).toFixed(2)}
+          onChange={(value) => update(fontId, { variableAxisValues: {
+            ...settings.variableAxisValues, [axis.tag]: Math.min(axis.max, Math.max(axis.min, value)),
+          } })} />)}
+      </section>}
     </div>
   );
 }

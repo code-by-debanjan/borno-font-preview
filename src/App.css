@@ -151,3 +151,5 @@ select:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; 
 .waterfall-row { display: grid; grid-template-columns: 5rem minmax(0, 1fr); border-top: 1px solid var(--border); }
 .size-label { padding-top: 32px; font: .923rem var(--font-data); color: var(--text-dim); }
 .waterfall-text { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.feature-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; color: var(--text-dim); font-size: .923rem; }
+.feature-tag { font: .846rem var(--font-data); }

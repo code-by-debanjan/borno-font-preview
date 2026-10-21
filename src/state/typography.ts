@@ -9,6 +9,9 @@ export const BOX_COLORS = {
 export const DEFAULT_TYPOGRAPHY: TypographySettings = {
   fontSize: 56, lineHeight: 1.2, letterSpacing: 0, textAlign: "left",
   ...BOX_COLORS.dark, boxTheme: "dark",
+  variableAxisValues: {},
+  enabledFeatures: ["ccmp", "locl", "rlig", "liga", "clig", "calt", "kern", "mark", "mkmk", "curs"],
+  disabledFeatures: [],
 };
 
 interface TypographyState {

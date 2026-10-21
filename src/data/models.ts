@@ -27,4 +27,7 @@ export interface TypographySettings {
   foreground: string;
   background: string;
   boxTheme: "light" | "dark";
+  variableAxisValues: Record<string, number>;
+  enabledFeatures: string[];
+  disabledFeatures: string[];
 }

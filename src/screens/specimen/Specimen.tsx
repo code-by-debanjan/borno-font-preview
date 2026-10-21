@@ -20,7 +20,7 @@ export function Specimen() {
         {SIZE_LADDER.map((size) => <div key={size} className="waterfall-row">
           <span className="size-label">{size} px</span>
           <div className="waterfall-text" data-size={size} dir={textDirection(text)} lang={language}
-            style={{ ...displayTextStyle(font.familyKey, { ...settings, fontSize: size }),
+            style={{ ...displayTextStyle(font.familyKey, { ...settings, fontSize: size }, font.metadata),
               color: settings.foreground, background: settings.background }}>{text}</div>
         </div>)}
       </div>

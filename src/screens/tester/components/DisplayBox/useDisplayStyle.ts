@@ -2,6 +2,7 @@ import { useMemo, type CSSProperties } from "react";
 import type { TypographySettings, FontMetadata } from "../../../../data/models";
 import { guideLinePositions } from "./guideMath";
 import { measureFont } from "./measureFont";
+import { featureSettings, variationSettings } from "../../../../core/utils/typography";
 
 export const BOX_PADDING = 32;
 
@@ -10,7 +11,7 @@ interface DisplayScope extends CSSProperties {
   "--box-fg": string;
 }
 
-export function displayTextStyle(familyKey: string, settings: TypographySettings): CSSProperties {
+export function displayTextStyle(familyKey: string, settings: TypographySettings, metadata?: FontMetadata): CSSProperties {
   return {
     fontFamily: `"${familyKey}"`,
     fontSize: `${settings.fontSize}px`,
@@ -22,18 +23,20 @@ export function displayTextStyle(familyKey: string, settings: TypographySettings
     fontWeight: 400,
     fontStyle: "normal",
     fontVariant: "normal",
+    fontVariationSettings: variationSettings(settings, metadata),
+    fontFeatureSettings: featureSettings(settings, metadata),
   };
 }
 
 export function useDisplayStyle(familyKey: string, settings: TypographySettings, metadata?: FontMetadata) {
   const measurements = useMemo(() => {
     try {
-      const metrics = measureFont(familyKey, settings.fontSize, metadata);
+      const metrics = measureFont(familyKey, settings.fontSize, metadata, settings.variableAxisValues.wght);
       return { guides: guideLinePositions(metrics, settings.fontSize, settings.lineHeight, BOX_PADDING), error: null };
     } catch (error) {
       return { guides: null, error: `Guide lines are unavailable: ${String(error)}` };
     }
-  }, [familyKey, settings.fontSize, settings.lineHeight, metadata]);
+  }, [familyKey, settings.fontSize, settings.lineHeight, settings.variableAxisValues, metadata]);
   const scope: DisplayScope = { "--box-bg": settings.background, "--box-fg": settings.foreground };
-  return { textStyle: displayTextStyle(familyKey, settings), scope, ...measurements };
+  return { textStyle: displayTextStyle(familyKey, settings, metadata), scope, ...measurements };
 }
