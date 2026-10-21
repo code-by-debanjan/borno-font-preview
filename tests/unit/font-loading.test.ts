@@ -17,7 +17,7 @@ const font: FontAsset = {
 
 beforeEach(() => {
   vi.resetAllMocks();
-  useFonts.setState({ font, error: null, loading: false });
+  useFonts.setState({ font, assets: [font], error: null, loading: false });
   vi.mocked(pickFontFiles).mockResolvedValue(["picked.ttf"]);
 });
 
@@ -32,16 +32,17 @@ it("keeps the previous font when validation fails", async () => {
 
 it("does not change selection or navigate on cancellation", async () => {
   vi.mocked(pickFontFiles).mockResolvedValue([]);
-  vi.mocked(loadFiles).mockResolvedValue(null);
+  vi.mocked(loadFiles).mockResolvedValue([]);
   expect(await useFonts.getState().openFont()).toBe(false);
   expect(useFonts.getState().font).toBe(font);
   expect(useFonts.getState().error).toBe(null);
 });
 
-it("unregisters the old font only after replacement succeeds", async () => {
+it("keeps both fonts in the library after loading another", async () => {
   const replacement = { ...font, id: "new" };
-  vi.mocked(loadFiles).mockResolvedValue(replacement);
+  vi.mocked(loadFiles).mockResolvedValue([replacement]);
   expect(await useFonts.getState().openFont()).toBe(true);
   expect(useFonts.getState().font).toBe(replacement);
-  expect(unregisterFont).toHaveBeenCalledWith("old");
+  expect(useFonts.getState().assets).toEqual([font, replacement]);
+  expect(unregisterFont).not.toHaveBeenCalled();
 });

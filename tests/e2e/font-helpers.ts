@@ -2,28 +2,64 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { Page } from "@playwright/test";
 
-export async function mockPicker(page: Page, fixture: string | number[], pickedName?: string) {
-  const bytes = typeof fixture === "string"
-    ? [...await readFile(resolve("tests", "fixtures", "files", fixture))] : fixture;
-  await page.addInitScript(({ bytes, path }) => {
+export async function mockPicker(page: Page, fixture: string | number[] | string[], pickedName?: string) {
+  const names = typeof fixture === "string" ? [fixture] : typeof fixture[0] === "string" ? fixture as string[] : [];
+  const files = names.length ? await Promise.all(names.map(async (name) => ({
+    path: `C:\\fixtures\\${pickedName || name}`, bytes: [...await readFile(resolve("tests", "fixtures", "files", name))],
+  }))) : [{ path: "C:\\fixtures\\invalid.ttf", bytes: fixture as number[] }];
+  await page.addInitScript(({ files }) => {
+    let picked = files[0];
+    const encode = (bytes: number[]) => {
+      let binary = "";
+      for (let offset = 0; offset < bytes.length; offset += 8192)
+        binary += String.fromCharCode(...bytes.slice(offset, offset + 8192));
+      return btoa(binary);
+    };
+    const decode = (text: string) => Uint8Array.from(atob(text), (char) => char.charCodeAt(0)).buffer;
     Object.defineProperty(window, "isTauri", { value: true });
     Object.defineProperty(window, "__TAURI_INTERNALS__", { value: {
-      invoke: async (command: string, args?: { hash?: string; bytes?: number[] }) => {
+      metadata: { currentWindow: { label: "main" }, currentWebview: { label: "main" } },
+      transformCallback: () => 1,
+      invoke: async (command: string, args?: { hash?: string; bytes?: number[]; record?: { id: string }; id?: string; settings?: unknown }) => {
+        if (command === "plugin:event|listen") return 1;
+        if (command === "list_font_records") {
+          const order: string[] = JSON.parse(localStorage.getItem("font-order") || "[]");
+          return order.filter((id) => localStorage.getItem(`font:${id}`))
+            .map((id) => JSON.parse(localStorage.getItem(`font:${id}`)!));
+        }
+        if (command === "save_font_record") {
+          const order: string[] = JSON.parse(localStorage.getItem("font-order") || "[]");
+          if (args?.record && !order.includes(args.record.id)) {
+            order.push(args.record.id);
+            localStorage.setItem("font-order", JSON.stringify(order));
+          }
+          localStorage.setItem(`font:${args?.record?.id}`, JSON.stringify(args?.record));
+          localStorage.setItem(`bytes:${args?.record?.id}`, encode(args?.bytes || []));
+          return;
+        }
+        if (command === "read_stored_font") return decode(localStorage.getItem(`bytes:${args?.id}`)!);
+        if (command === "save_settings") { localStorage.setItem(`settings:${args?.id}`, JSON.stringify(args?.settings)); return; }
+        if (command === "load_settings") return JSON.parse(localStorage.getItem(`settings:${args?.id}`) || "null");
         if (command === "cache_get") {
           const stored = localStorage.getItem(`cache:${args?.hash}`);
           if (stored) localStorage.setItem("cache-hit", "true");
-          return Uint8Array.from(stored ? JSON.parse(stored) : []).buffer;
+          return stored ? decode(stored) : new ArrayBuffer(0);
         }
         if (command === "cache_put") {
-          localStorage.setItem(`cache:${args?.hash}`, JSON.stringify(args?.bytes));
+          localStorage.setItem(`cache:${args?.hash}`, encode(args?.bytes || []));
           return;
         }
-        if (command === "pick_font_files") return [path];
-        if (command === "read_font_file") return Uint8Array.from(bytes).buffer;
+        if (command === "pick_font_files") {
+          const index = Number(localStorage.getItem("pick-index") || 0);
+          picked = files[Math.min(index, files.length - 1)];
+          localStorage.setItem("pick-index", String(index + 1));
+          return [picked.path];
+        }
+        if (command === "read_font_file") return Uint8Array.from(picked.bytes).buffer;
         throw new Error(`Unexpected command: ${command}`);
       },
     } });
-  }, { bytes, path: `C:\\fixtures\\${pickedName || (typeof fixture === "string" ? fixture : "invalid.ttf")}` });
+  }, { files });
 }
 
 export async function loadFont(page: Page) {

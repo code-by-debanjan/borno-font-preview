@@ -5,12 +5,26 @@ fn toolchain_status() -> &'static str {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    use tauri::Manager;
     tauri::Builder::default()
+        .setup(|app| {
+            let root = app.path().app_data_dir()?;
+            std::fs::create_dir_all(&root)?;
+            let connection = rusqlite::Connection::open(root.join("borno.db"))?;
+            db::initialize(&connection)?;
+            app.manage(db::Database(std::sync::Mutex::new(connection)));
+            Ok(())
+        })
         .plugin(tauri_plugin_dialog::init())
         .manage(commands::SelectedFonts::default())
         .invoke_handler(tauri::generate_handler![
             cache::cache_get,
             cache::cache_put,
+            db::save_font_record,
+            db::list_font_records,
+            db::read_stored_font,
+            db::save_settings,
+            db::load_settings,
             toolchain_status,
             commands::pick_font_files,
             commands::read_font_file
@@ -20,3 +34,4 @@ pub fn run() {
 }
 mod cache;
 mod commands;
+mod db;

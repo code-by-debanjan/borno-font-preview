@@ -9,11 +9,13 @@ import { Settings } from "./screens/settings/Settings";
 import { LoadFontButton } from "./components/LoadFontButton";
 import { Chip } from "./components/Chip";
 import { useFonts } from "./state/fonts";
+import { initializeLibrary } from "./state/persistence";
 import "./App.css";
 
 export default function App() {
   const { theme, setTheme } = useTheme();
-  const { font, error, dismissError } = useFonts();
+  const { font, assets, selectFont, error, dismissError } = useFonts();
+  useEffect(() => { void initializeLibrary(); }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
   return (
@@ -22,7 +24,8 @@ export default function App() {
         <Rail />
         <div className="workspace">
           <header className="topbar">
-            {font ? <Chip active>{font.displayName}</Chip> :
+            {assets.length ? assets.map((asset) => <Chip key={asset.id} active={font?.id === asset.id}
+              onClick={() => selectFont(asset.id)}>{asset.displayName}</Chip>) :
               <span className="app-name">Borno <span>Font Preview</span></span>}
             <LoadFontButton />
             <div className="theme-control">

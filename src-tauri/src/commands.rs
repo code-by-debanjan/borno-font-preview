@@ -73,15 +73,20 @@ pub async fn pick_font_files(
             .file()
             .set_title("Load a font")
             .add_filter("Font files", &["ttf", "otf", "woff", "woff2", "ttc"])
-            .blocking_pick_file()
+            .blocking_pick_files()
     })
     .await
     .map_err(|e| format!("File dialog failed: {e}"))?;
-    file.map(|file| {
-        let path = file
-            .into_path()
-            .map_err(|e| format!("Cannot use selected path: {e}"))?;
-        selected.allow(&path).map(|path| vec![path])
+    file.map(|files| {
+        files
+            .into_iter()
+            .map(|file| {
+                let path = file
+                    .into_path()
+                    .map_err(|e| format!("Cannot use selected path: {e}"))?;
+                selected.allow(&path)
+            })
+            .collect()
     })
     .unwrap_or_else(|| Ok(Vec::new()))
 }

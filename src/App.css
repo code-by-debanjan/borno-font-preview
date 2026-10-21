@@ -125,3 +125,5 @@ p { color: var(--text-dim); line-height: 1.7; }
 .font-info dt { color: var(--text-dim); margin-top: 1.23rem; }
 .font-info dd { margin: .615rem 0; font: .923rem var(--font-data); overflow-wrap: anywhere; }
 .variable-badge { color: var(--accent-2); border: 1px solid currentColor; border-radius: 999px; padding: 3px 8px; font: .923rem var(--font-data); }
+.library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+.library-grid .font-card { min-width: 0; }
