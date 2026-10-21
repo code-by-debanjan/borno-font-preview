@@ -12,6 +12,37 @@ pub fn validate_hash(hash: &str) -> Result<(), String> {
     {
         return Err("Invalid font content hash".into());
     }
+
+    Ok(())
+}
+
+#[tauri::command]
+pub fn clear_cache(app: AppHandle) -> Result<(), String> {
+    let root = app
+        .path()
+        .app_data_dir()
+        .map_err(|e| e.to_string())?
+        .join("fonts");
+    let entries = match fs::read_dir(root) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(error) => return Err(format!("Cannot inspect font cache: {error}")),
+    };
+    for entry in entries {
+        let entry = entry.map_err(|e| e.to_string())?;
+        let path = entry.path();
+        if path
+            .extension()
+            .is_some_and(|extension| extension == "sfnt")
+        {
+            let hash = path
+                .file_stem()
+                .and_then(|s| s.to_str())
+                .ok_or("Invalid cache filename")?;
+            validate_hash(hash)?;
+            fs::remove_file(path).map_err(|e| format!("Cannot clear font cache: {e}"))?;
+        }
+    }
     Ok(())
 }
 

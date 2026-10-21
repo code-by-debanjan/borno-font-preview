@@ -40,6 +40,15 @@ export async function mockPicker(page: Page, fixture: string | number[] | string
         if (command === "read_stored_font") return decode(localStorage.getItem(`bytes:${args?.id}`)!);
         if (command === "save_settings") { localStorage.setItem(`settings:${args?.id}`, JSON.stringify(args?.settings)); return; }
         if (command === "load_settings") return JSON.parse(localStorage.getItem(`settings:${args?.id}`) || "null");
+        if (command === "delete_font_record") {
+          for (const key of [`font:${args?.id}`, `bytes:${args?.id}`, `settings:${args?.id}`, `cache:${args?.id}`])
+            localStorage.removeItem(key);
+          return;
+        }
+        if (command === "clear_cache") {
+          for (const key of Object.keys(localStorage)) if (key.startsWith("cache:")) localStorage.removeItem(key);
+          return;
+        }
         if (command === "cache_get") {
           const stored = localStorage.getItem(`cache:${args?.hash}`);
           if (stored) localStorage.setItem("cache-hit", "true");

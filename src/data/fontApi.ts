@@ -10,6 +10,11 @@ export async function runToolchainProbe(): Promise<string> {
   return `WASM: 2 + 3 = ${core.add(2, 3)} | ${native}`;
 }
 
+export async function clearFontCache(): Promise<void> {
+  if (!isTauri()) throw new Error("Cache clearing is available in the desktop app.");
+  await invoke("clear_cache");
+}
+
 export async function pickFontFiles(): Promise<string[]> {
   if (!isTauri()) {
     throw new Error("The native file dialog is available in the desktop app. Run npm run tauri dev.");

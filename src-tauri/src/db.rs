@@ -2,7 +2,30 @@ use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::sync::Mutex;
-use tauri::{State, ipc::Response};
+use tauri::{AppHandle, Manager, State, ipc::Response};
+
+#[tauri::command]
+pub fn delete_font_record(
+    app: AppHandle,
+    db: State<'_, Database>,
+    id: String,
+) -> Result<(), String> {
+    let root = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let path = crate::cache::font_path(&root, &id)?;
+    let mut connection = db.0.lock().map_err(|_| "Database unavailable")?;
+    let transaction = connection.transaction().map_err(|e| e.to_string())?;
+    transaction
+        .execute("DELETE FROM fonts WHERE id=?1", [&id])
+        .map_err(|e| e.to_string())?;
+    match std::fs::remove_file(path) {
+        Ok(()) => (),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => (),
+        Err(error) => return Err(format!("Cannot delete cached font: {error}")),
+    }
+    transaction
+        .commit()
+        .map_err(|e| format!("Cannot delete font record: {e}"))
+}
 
 pub struct Database(pub Mutex<Connection>);
 
@@ -142,6 +165,11 @@ mod tests {
                 )
                 .unwrap();
             assert!(text.contains("Proof"));
+            conn.execute("DELETE FROM fonts WHERE id='a'", []).unwrap();
+            let count: i64 = conn
+                .query_row("SELECT COUNT(*) FROM settings", [], |r| r.get(0))
+                .unwrap();
+            assert_eq!(count, 0);
             assert!(
                 conn.execute("INSERT INTO settings VALUES ('missing','{}')", [])
                     .is_err()

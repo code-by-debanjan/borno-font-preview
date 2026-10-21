@@ -14,7 +14,7 @@ import "./App.css";
 
 export default function App() {
   const { theme, setTheme } = useTheme();
-  const { font, assets, selectFont, error, dismissError } = useFonts();
+  const { font, assets, selectFont, removeFont, removing, error, dismissError } = useFonts();
   useEffect(() => { void initializeLibrary(); }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
@@ -24,8 +24,14 @@ export default function App() {
         <Rail />
         <div className="workspace">
           <header className="topbar">
-            {assets.length ? assets.map((asset) => <Chip key={asset.id} active={font?.id === asset.id}
-              onClick={() => selectFont(asset.id)}>{asset.displayName}</Chip>) :
+            {assets.length ? assets.map((asset) => <span key={asset.id} className="font-chip"
+              onKeyDown={(event) => {
+                if (event.key === "Delete") { event.preventDefault(); void removeFont(asset.id); }
+              }}>
+              <Chip active={font?.id === asset.id} onClick={() => selectFont(asset.id)}>{asset.displayName}</Chip>
+              <button className="chip-remove" type="button" aria-label={`Remove ${asset.displayName}`}
+                disabled={removing !== null} onClick={() => void removeFont(asset.id)}>×</button>
+            </span>) :
               <span className="app-name">Borno <span>Font Preview</span></span>}
             <LoadFontButton />
             <div className="theme-control">

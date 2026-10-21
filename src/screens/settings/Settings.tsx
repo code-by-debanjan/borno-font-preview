@@ -1,8 +1,20 @@
 import { PillSwitch } from "../../components/PillSwitch";
 import { useTheme } from "../../core/theme/theme";
+import { useState } from "react";
+import { clearFontCache } from "../../data/fontApi";
+import { Chip } from "../../components/Chip";
 
 export function Settings() {
   const { theme, setTheme } = useTheme();
+  const [cacheStatus, setCacheStatus] = useState("");
+  const [cacheError, setCacheError] = useState("");
+  async function clearCache() {
+    setCacheError(""); setCacheStatus("");
+    try {
+      await clearFontCache();
+      setCacheStatus("Decoded cache cleared. Your library and settings are preserved.");
+    } catch (error) { setCacheError(`Could not clear cache: ${String(error)}`); }
+  }
   return (
     <section className="screen settings">
       <h1>Settings</h1>
@@ -12,6 +24,9 @@ export function Settings() {
           onChange={(light) => setTheme(light ? "light" : "dark")} />
       </div>
       <p>Borno works offline. No telemetry, ads, or system-wide font installation.</p>
+      <Chip onClick={clearCache}>Clear cache</Chip>
+      <p role="status">{cacheStatus}</p>
+      {cacheError && <p role="alert">{cacheError}</p>}
       <section className="credits" aria-labelledby="credits-title">
         <h2 id="credits-title">Bundled font credits</h2>
         <p>Interface fonts are bundled locally under the SIL Open Font License 1.1.</p>

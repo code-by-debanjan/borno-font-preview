@@ -10,16 +10,33 @@ export interface SavedSettings { settings: TypographySettings; text: string; lan
 let queue = Promise.resolve();
 let initialized: Promise<void> | undefined;
 const savingErrors = new Map<string, string>();
+const deleting = new Set<string>();
+
+export async function deletePersistedFont(id: string) {
+  deleting.add(id);
+  await flushPersistence();
+  try {
+    await invoke("delete_font_record", { id });
+    savingErrors.delete(id);
+  } catch (error) {
+    deleting.delete(id);
+    persist();
+    throw error;
+  }
+}
 
 export function flushPersistence() { return queue; }
+export function allowPersistence(id: string) { deleting.delete(id); }
 
 function persist() {
   for (const font of useFonts.getState().assets) {
+    if (deleting.has(font.id)) continue;
     const settings: SavedSettings = {
       settings: useTypography.getState().byFont[font.id] ?? DEFAULT_TYPOGRAPHY,
       text: useDisplayText.getState().byFont[font.id] ?? font.displayName,
     };
     queue = queue.then(async () => {
+      if (deleting.has(font.id)) return;
       try {
         await invoke("save_settings", { id: font.id, settings });
         savingErrors.delete(font.id);

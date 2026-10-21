@@ -19,6 +19,8 @@ pub fn run() {
         .manage(commands::SelectedFonts::default())
         .invoke_handler(tauri::generate_handler![
             cache::cache_get,
+            cache::clear_cache,
+            db::delete_font_record,
             cache::cache_put,
             db::save_font_record,
             db::list_font_records,

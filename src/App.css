@@ -127,3 +127,7 @@ p { color: var(--text-dim); line-height: 1.7; }
 .variable-badge { color: var(--accent-2); border: 1px solid currentColor; border-radius: 999px; padding: 3px 8px; font: .923rem var(--font-data); }
 .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
 .library-grid .font-card { min-width: 0; }
+.font-chip { display: inline-flex; align-items: center; position: relative; }
+.font-chip .chip { padding-right: 30px; }
+.chip-remove { position: absolute; right: 6px; border: 0; border-radius: 50%; background: var(--panel-2); color: var(--text); width: 20px; height: 20px; padding: 0; opacity: 0; }
+.font-chip:hover .chip-remove, .font-chip:focus-within .chip-remove { opacity: 1; }

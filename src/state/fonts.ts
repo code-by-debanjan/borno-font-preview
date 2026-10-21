@@ -1,11 +1,24 @@
 import { create } from "zustand";
 import type { FontAsset } from "../data/models";
 import { loadFiles, pickFontFiles } from "../data/fontApi";
+import { unregisterFont } from "../data/fontRegistry";
+import { deletePersistedFont, allowPersistence } from "./persistence";
+import { useTypography } from "./typography";
+import { useDisplayText } from "./displayText";
+
+export function selectionAfterDelete(assets: FontAsset[], activeId: string | undefined, removedId: string) {
+  const index = assets.findIndex((font) => font.id === removedId);
+  const remaining = assets.filter((font) => font.id !== removedId);
+  return activeId === removedId ? remaining[Math.min(index, remaining.length - 1)] ?? null :
+    remaining.find((font) => font.id === activeId) ?? null;
+}
 
 interface FontState {
   font: FontAsset | null;
   assets: FontAsset[];
   selectFont: (id: string) => void;
+  removeFont: (id: string) => Promise<void>;
+  removing: string | null;
   loading: boolean;
   error: string | null;
   openFont: () => Promise<boolean>;
@@ -15,6 +28,25 @@ interface FontState {
 export const useFonts = create<FontState>((set, get) => ({
   font: null,
   assets: [],
+  removing: null,
+  removeFont: async (id) => {
+    if (get().removing || get().loading) return;
+    set({ removing: id, error: null });
+    try {
+      await deletePersistedFont(id);
+      const { assets, font } = get();
+      set({ assets: assets.filter((asset) => asset.id !== id),
+        font: selectionAfterDelete(assets, font?.id, id) });
+      unregisterFont(id);
+      const typography = { ...useTypography.getState().byFont };
+      const text = { ...useDisplayText.getState().byFont };
+      delete typography[id]; delete text[id];
+      useTypography.setState({ byFont: typography });
+      useDisplayText.setState({ byFont: text });
+    } catch (error) {
+      set({ error: `Could not delete font: ${String(error)}` });
+    } finally { set({ removing: null }); }
+  },
   selectFont: (id) => {
     const font = get().assets.find((asset) => asset.id === id);
     if (!font) { set({ error: "That font is no longer in the library." }); return; }
@@ -24,10 +56,11 @@ export const useFonts = create<FontState>((set, get) => ({
   error: null,
   dismissError: () => set({ error: null }),
   openFont: async () => {
-    if (get().loading) return false;
+    if (get().loading || get().removing) return false;
     set({ loading: true, error: null });
     try {
       const loaded = await loadFiles(await pickFontFiles(), get().assets, (font) => {
+        allowPersistence(font.id);
         const assets = get().assets;
         set({ assets: assets.some((asset) => asset.id === font.id) ? assets : [...assets, font], font });
       });
