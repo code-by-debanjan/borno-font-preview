@@ -17,10 +17,26 @@ the next begins. CI implementation is explicitly deferred; no workflows are adde
 | Work package | Local result | Remaining platform checks |
 |---|---|---|
 | S-A | Windows debug native build, core unit test, Vite/TypeScript build passed. Real WebView2 155.0.4283.62 button returned `WASM: 2 + 3 = 5 \| Tauri native command ready`. | macOS, Linux |
+| S-B | Selected `wuff` 0.2.9 (MIT, pure Rust, Rust 1.85+). Native tests and actual WASM execution decode Noto Sans WOFF/WOFF2 to valid SFNT directories (15/16 tables). | macOS, Linux |
 
 The HTML mockup referenced by these docs was not supplied. `DESIGN.md` is the
 available visual baseline. Native-webview checks are not inferred from browser
 tests.
+
+### S-B decoder decision
+
+Use [`wuff` 0.2.9](https://crates.io/crates/wuff/0.2.9), pinned for repeatability,
+with default Brotli/zlib features. Latest release at evaluation: 2026-09-01.
+It is pure Rust and does not require the reference C++ decoder. The spike is
+isolated in `decoder_spike.rs`; Scenario 3 will add the production typed-error,
+cache and malformed-container boundary.
+
+[Open issues](https://github.com/nicoburns/wuff/issues) were checked: #6 concerns
+an uncommon transformed-hmtx variant, #5 memory usage, #4 error handling, #17 the
+upstream CMake conformance harness. These are not blockers for the two fixtures,
+but broader malformed/transformed corpus testing and resource limits remain
+required before production WOFF decoding. Encoding issues #2/#3 are irrelevant.
+No claim of universal decoder conformance is made.
 
 ---
 

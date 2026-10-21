@@ -1,8 +1,16 @@
 use wasm_bindgen::prelude::*;
 
+pub mod decoder_spike;
+
 #[wasm_bindgen]
 pub fn add(a: u32, b: u32) -> u32 {
     a.saturating_add(b)
+}
+
+#[wasm_bindgen]
+pub fn decoder_table_count(bytes: &[u8]) -> Result<u16, String> {
+    let sfnt = decoder_spike::decode(bytes)?;
+    decoder_spike::table_count(&sfnt)
 }
 
 #[cfg(test)]
