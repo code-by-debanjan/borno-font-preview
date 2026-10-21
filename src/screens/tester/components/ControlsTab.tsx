@@ -1,5 +1,6 @@
 import { SegmentedControl } from "../../../components/SegmentedControl";
 import { DEFAULT_TYPOGRAPHY, useTypography } from "../../../state/typography";
+import { useFonts } from "../../../state/fonts";
 
 interface SliderProps {
   label: string;
@@ -32,6 +33,7 @@ function ColorSwatch({ label, value, onChange }: { label: string; value: string;
 }
 
 export function ControlsTab({ fontId }: { fontId: string }) {
+  const font = useFonts((state) => state.font);
   const settings = useTypography((state) => state.byFont[fontId] ?? DEFAULT_TYPOGRAPHY);
   const update = useTypography((state) => state.update);
   return (
@@ -61,6 +63,8 @@ export function ControlsTab({ fontId }: { fontId: string }) {
         <ColorSwatch label="Background colour" value={settings.background}
           onChange={(background) => update(fontId, { background })} />
       </section>
+      {font?.metadata?.isVariable && <section aria-label="Variable axes"><h2>Variable axes</h2>
+        <p>Axis controls arrive in scenario 10.</p></section>}
     </div>
   );
 }

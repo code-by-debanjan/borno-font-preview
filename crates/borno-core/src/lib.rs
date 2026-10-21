@@ -1,6 +1,12 @@
 use wasm_bindgen::prelude::*;
 
 pub mod container;
+pub mod metadata;
+
+#[wasm_bindgen]
+pub fn parse_font(bytes: &[u8]) -> Result<String, String> {
+    serde_json::to_string(&metadata::parse(bytes)?).map_err(|error| error.to_string())
+}
 pub mod decoder_spike;
 pub mod sniff;
 

@@ -2,7 +2,7 @@ import { invoke, isTauri } from "@tauri-apps/api/core";
 import { getCore } from "./core";
 import { contentHash, familyKey } from "../core/utils/hash";
 import { registerFont } from "./fontRegistry";
-import type { FontAsset } from "./models";
+import type { FontAsset, FontMetadata } from "./models";
 
 export async function runToolchainProbe(): Promise<string> {
   const core = await getCore();
@@ -46,6 +46,9 @@ export async function loadFiles(paths: string[]): Promise<FontAsset | null> {
       kind === core.FontType.Woff ? "woff" : "woff2",
     bytes, sfnt,
   };
+  const metadata: FontMetadata = JSON.parse(core.parse_font(sfnt));
+  asset.metadata = metadata;
+  asset.displayName = metadata.familyName || asset.displayName;
   asset.familyKey = await registerFont(asset);
   return asset;
 }

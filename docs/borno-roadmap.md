@@ -16,6 +16,7 @@ without CI. Scenarios 11–13 remain outside the approved build.
 | Continuation | Result |
 |---|---|
 | 3 | WOFF/WOFF2 render from original bytes; bounded Rust SFNT decoding with typed errors, native hash-keyed cache and cache-hit diagnostics. Rust and four-format browser checks pass. |
+| 4 | Rust ttf-parser metadata, Unicode/Mac Roman names, cmap coverage, fvar axes, GSUB/GPOS tags, embedding notice and Info tab. Guides use table metrics within 1px of canvas measurements, otherwise engine values. Static/variable/designer and script tests pass. |
 
 Requested delivery: **Phase 0 = M0**, **Phase A = M1 (scenarios 0–2)**.
 Each scenario is validated locally, committed with `[skip ci]`, and pushed before

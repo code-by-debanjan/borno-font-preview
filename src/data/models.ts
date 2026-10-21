@@ -6,6 +6,17 @@ export interface FontAsset {
   originalType: "ttf" | "otf" | "woff" | "woff2";
   bytes: Uint8Array<ArrayBuffer>;
   sfnt?: Uint8Array<ArrayBuffer>;
+  metadata?: FontMetadata;
+}
+
+export interface VariableAxis { tag: string; min: number; default: number; max: number }
+export interface FontMetadata {
+  familyName: string; subfamily: string; version: string | null;
+  designer: string | null; manufacturer: string | null;
+  unitsPerEm: number; glyphCount: number; isVariable: boolean; axes: VariableAxis[];
+  supportedCodepoints: number[]; embeddingPermissionFlags: number;
+  metrics: { ascender: number; descender: number; capHeight: number; xHeight: number };
+  featureTags: string[]; italicAngle: number;
 }
 
 export interface TypographySettings {

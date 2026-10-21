@@ -19,7 +19,7 @@ for (const file of ["NotoSans.ttf", "SourceSerif4-Regular.otf", "noto-sans-latin
 test("sniffs bytes instead of trusting the extension", async ({ page }) => {
   await mockPicker(page, "SourceSerif4-Regular.otf", "misleading.woff2");
   await loadFont(page);
-  await expect(page.getByRole("textbox", { name: "Display text" })).toHaveValue("misleading");
+  await expect(page.getByRole("textbox", { name: "Display text" })).toHaveValue("Source Serif 4");
 });
 
 for (const [name, bytes, error] of [
@@ -27,7 +27,7 @@ for (const [name, bytes, error] of [
   ["WOFF", [119, 79, 70, 70], "truncated WOFF header"],
   ["WOFF2", [119, 79, 70, 50], "truncated WOFF header"],
   ["collection", [116, 116, 99, 102], "TrueType collections are not supported"],
-  ["damaged TTF", [0, 1, 0, 0], "Could not load"],
+  ["damaged TTF", [0, 1, 0, 0], "invalid SFNT header"],
 ] as const) {
   test(`shows a user-facing error for ${name}`, async ({ page }) => {
     await mockPicker(page, [...bytes]);

@@ -3,6 +3,7 @@ import { useFonts } from "../../state/fonts";
 import { LoadFontButton } from "../../components/LoadFontButton";
 import { ControlsTab } from "./components/ControlsTab";
 import { DisplayBox } from "./components/DisplayBox/DisplayBox";
+import { InfoTab } from "./components/InfoTab";
 
 export function Tester() {
   const font = useFonts((state) => state.font);
@@ -50,12 +51,7 @@ export function Tester() {
           ))}
         </div>
         <div role="tabpanel" id={`${tab}-panel`} aria-labelledby={`${tab}-tab`} className="panel-content">
-          {tab === "controls" ? <ControlsTab fontId={font.id} /> :
-            <div className="font-info">
-              <p>Parsed font metadata arrives in scenario 4.</p>
-              <dl><dt>File</dt><dd>{font.fileName}</dd>
-                <dt>Format</dt><dd>{font.originalType.toUpperCase()}</dd></dl>
-            </div>}
+          {tab === "controls" ? <ControlsTab fontId={font.id} /> : <InfoTab font={font} />}
         </div>
       </aside>
     </div>

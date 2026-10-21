@@ -12,7 +12,7 @@ export function DisplayBox({ font }: { font: FontAsset }) {
   const settings = useTypography((state) => state.byFont[font.id] ?? DEFAULT_TYPOGRAPHY);
   const setBoxTheme = useTypography((state) => state.setBoxTheme);
   const [scrollTop, setScrollTop] = useState(0);
-  const { textStyle, scope, guides, error } = useDisplayStyle(font.familyKey, settings);
+  const { textStyle, scope, guides, error } = useDisplayStyle(font.familyKey, settings, font.metadata);
 
   return (
     <div className="display-box" data-box-theme={settings.boxTheme} style={scope}>

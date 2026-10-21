@@ -1,5 +1,5 @@
 import { useMemo, type CSSProperties } from "react";
-import type { TypographySettings } from "../../../../data/models";
+import type { TypographySettings, FontMetadata } from "../../../../data/models";
 import { guideLinePositions } from "./guideMath";
 import { measureFont } from "./measureFont";
 
@@ -25,15 +25,15 @@ export function displayTextStyle(familyKey: string, settings: TypographySettings
   };
 }
 
-export function useDisplayStyle(familyKey: string, settings: TypographySettings) {
+export function useDisplayStyle(familyKey: string, settings: TypographySettings, metadata?: FontMetadata) {
   const measurements = useMemo(() => {
     try {
-      const metrics = measureFont(familyKey, settings.fontSize);
+      const metrics = measureFont(familyKey, settings.fontSize, metadata);
       return { guides: guideLinePositions(metrics, settings.fontSize, settings.lineHeight, BOX_PADDING), error: null };
     } catch (error) {
       return { guides: null, error: `Guide lines are unavailable: ${String(error)}` };
     }
-  }, [familyKey, settings.fontSize, settings.lineHeight]);
+  }, [familyKey, settings.fontSize, settings.lineHeight, metadata]);
   const scope: DisplayScope = { "--box-bg": settings.background, "--box-fg": settings.foreground };
   return { textStyle: displayTextStyle(familyKey, settings), scope, ...measurements };
 }

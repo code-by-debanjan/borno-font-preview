@@ -124,3 +124,4 @@ p { color: var(--text-dim); line-height: 1.7; }
 .font-info dl { margin: 1.846rem 0; }
 .font-info dt { color: var(--text-dim); margin-top: 1.23rem; }
 .font-info dd { margin: .615rem 0; font: .923rem var(--font-data); overflow-wrap: anywhere; }
+.variable-badge { color: var(--accent-2); border: 1px solid currentColor; border-radius: 999px; padding: 3px 8px; font: .923rem var(--font-data); }
