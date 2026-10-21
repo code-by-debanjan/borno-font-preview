@@ -5,6 +5,7 @@ import { useDisplayText } from "../../../../state/displayText";
 import { DEFAULT_TYPOGRAPHY, useTypography } from "../../../../state/typography";
 import { GuideLines } from "./GuideLines";
 import { useDisplayStyle } from "./useDisplayStyle";
+import { textDirection } from "../../../../core/utils/bidi";
 
 export function DisplayBox({ font }: { font: FontAsset }) {
   const text = useDisplayText((state) => state.byFont[font.id] ?? font.displayName);
@@ -29,6 +30,7 @@ export function DisplayBox({ font }: { font: FontAsset }) {
         <textarea
           className="display-input" aria-label="Display text"
           lang={language}
+          dir={textDirection(text)}
           style={textStyle} value={text} spellCheck={false}
           onChange={(event) => setText(font.id, event.currentTarget.value)}
           onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}

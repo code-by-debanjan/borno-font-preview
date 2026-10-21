@@ -135,3 +135,7 @@ p { color: var(--text-dim); line-height: 1.7; }
 .samples p { font-size: .923rem; }
 select { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--border); padding: 8px; border-radius: 8px; }
 select:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.glyph-warning { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.glyph-warning svg { flex-shrink: 0; }
+.glyph-warning button { margin-left: auto; border: 0; background: transparent; font-size: 18px; }
+.glyph-warning:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }

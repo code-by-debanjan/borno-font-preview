@@ -20,6 +20,7 @@ without CI. Scenarios 11–13 remain outside the approved build.
 | 5 | Multi-file native picker, content deduplication, active chips and self-rendering library grid. SQLite stores original bytes/metadata and per-font text/settings. Restore re-registers faces; close waits for pending writes and surfaces failures. Three-font browser restart/isolation and SQLite reopen tests pass. |
 | 6 | Hover/focus/Delete-key removal; native cache deletion and SQLite settings cascade; safe selection fallback and FontFace unregister. Pending saves are excluded during deletion. Non-active deletion preserves active scroll/text. Clear cache removes only decoded data, retaining library originals/settings. Deletion/restart tests pass. |
 | 7 | Ten offline sample languages, reset/Lorem/glyph-grid actions, replace convention and persisted per-font language hints. Default sample language and app theme persist in SQLite preferences. JSON lives under `src/data/sample_texts` rather than public so Vite can inline it without fetches; public SOURCES.md retains attribution. Click-time zero-request test passes. |
+| 8 | First-strong-letter direction follows input, including mixed bidi text. Cmap-backed unique missing-codepoint warning ignores whitespace/control/default-ignorable characters; dismissal is scoped to the exact text/font and Escape is supported. Arabic/Bengali matched-font and Latin-only warning tests pass. |
 
 Requested delivery: **Phase 0 = M0**, **Phase A = M1 (scenarios 0–2)**.
 Each scenario is validated locally, committed with `[skip ci]`, and pushed before
