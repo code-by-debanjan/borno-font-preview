@@ -83,7 +83,44 @@ p { color: var(--text-dim); line-height: 1.7; }
 .load-font[disabled] { cursor: progress; }
 .load-error { margin: 1.23rem 2.462rem; display: flex; align-items: center; justify-content: space-between; gap: 1.23rem; }
 .load-error button { border: 1px solid var(--border); border-radius: 999px; background: var(--panel-2); padding: 4px 12px; }
-.font-preview { padding: 2.462rem; border: 1px solid var(--border); border-radius: 8px; overflow-wrap: anywhere; }
 .font-card { display: inline-flex; flex-direction: column; gap: 1.23rem; min-width: 18rem; padding: 1.846rem; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); text-decoration: none; }
 .font-card > span { font-size: 24px; }
 .font-card > small { color: var(--text-dim); font: .923rem var(--font-data); }
+.tester-layout { display: grid; grid-template-columns: minmax(0, 1fr) 23.077rem; min-height: calc(100vh - 4rem); }
+.tester-stage { min-width: 0; }
+.side-panel { background: var(--panel); border-left: 1px solid var(--border); }
+.panel-tabs { display: flex; border-bottom: 1px solid var(--border); }
+.panel-tabs button { width: 50%; border: 0; border-bottom: 2px solid transparent; padding: 1.23rem; color: var(--text-dim); background: transparent; }
+.panel-tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.panel-content { padding: 1.846rem; }
+.controls section + section { border-top: 1px solid var(--border); padding-top: 1.23rem; margin-top: 1.846rem; }
+.controls h2 { color: var(--text-dim); font: 400 .846rem var(--font-ui); letter-spacing: .04em; margin: 0 0 1.846rem; }
+.slider-row { display: block; margin-bottom: 1.846rem; color: var(--text-dim); font-size: .923rem; }
+.slider-row > span { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: .923rem; gap: 8px; }
+.slider-row output { font: .923rem var(--font-data); color: var(--text); }
+.slider-row input { display: block; width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.alignment-row { display: flex; flex-direction: column; gap: .923rem; color: var(--text-dim); font-size: .923rem; }
+.alignment-row .segmented { width: 100%; }
+.alignment-row .segmented button { flex: 1; padding-inline: 8px; }
+.color-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.23rem; color: var(--text-dim); font-size: .923rem; }
+.color-swatch { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; padding: 0; overflow: hidden; border: 1px solid var(--text-dim); border-radius: 50%; background: transparent; cursor: pointer; }
+.color-swatch::-webkit-color-swatch-wrapper { padding: 0; }
+.color-swatch::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.color-swatch::-moz-color-swatch { border: 0; border-radius: 50%; }
+.display-box { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--box-bg); }
+.display-toolbar { background: var(--panel-2); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; gap: 16px; }
+.display-font-name { font: .923rem var(--font-data); color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.display-toolbar .segmented { flex-shrink: 0; }
+.display-surface { --accent-2: #6c8cbf; position: relative; height: clamp(24rem, calc(100vh - 20rem), 60rem); }
+[data-box-theme="light"] .display-surface { --accent-2: #3e5f8f; }
+.display-input { position: absolute; inset: 0; border: 0; border-radius: 0; width: 100%; height: 100%; margin: 0; background: transparent; resize: none; overflow: auto; white-space: pre-wrap; overflow-wrap: break-word; tab-size: 4; }
+.display-input:focus-visible { outline-offset: -3px; }
+.guide-viewport { position: absolute; inset: 0 18px 0 0; overflow: hidden; pointer-events: none; }
+.guide-lines { position: absolute; inset: 0; overflow: visible; }
+.guide-lines line { stroke: var(--accent-2); stroke-width: 1px; stroke-dasharray: 4 4; opacity: .7; }
+.guide-lines text { font: 400 11px var(--font-data); fill: var(--accent-2); }
+.measurement-error { margin: 12px; }
+.display-hint { font-size: .923rem; }
+.font-info dl { margin: 1.846rem 0; }
+.font-info dt { color: var(--text-dim); margin-top: 1.23rem; }
+.font-info dd { margin: .615rem 0; font: .923rem var(--font-data); overflow-wrap: anywhere; }

@@ -21,6 +21,7 @@ the next begins. CI implementation is explicitly deferred; no workflows are adde
 | S-C | Real Windows WebView2 comparison captured and inspected: 12 cases per technique, five locally loaded font families, 12px opaque/translucent strokes, variable weight, Bengali, Arabic, wrapping. | macOS/WKWebView and Linux/WebKitGTK screenshots and final Option A qualification |
 | 0 | Offline shell, five rail routes, theme switch, reusable chip/switch/segments, locally bundled Fraunces/Inter/Plex Mono with Settings credits. Two unit and two browser tests pass; real WebView2 navigation/theme and native debug build pass. | macOS, Linux |
 | 1 | Native picker and selected-path-only binary reads, WASM sniffing, SHA-256 family keys, FontFace registration/cleanup, visible errors. Seven Rust, nine frontend and eleven browser tests pass. Real Windows picker successfully loaded TTF and OTF; non-font/WOFF2 errors and unselected-path denial verified in WebView2. | macOS, Linux |
+| 2 | Editable scrolling Display Box; size, line height, spacing, alignment and separate colours; independent box theme; measured SVG guide lines; fixed Controls/Info panel. Eighteen frontend and fifteen browser tests pass. Native Windows controls/scrolling/themes/guides passed; screenshot captured. | macOS, Linux; broader manual IME/clipboard matrix |
 
 The HTML mockup referenced by these docs was not supplied. `DESIGN.md` is the
 available visual baseline. Native-webview checks are not inferred from browser
@@ -63,6 +64,28 @@ For macOS/Linux, build the same opt-in page and inspect `/spikes/stroke/index.ht
 in the actual native webview; capture the same cases. Normal builds omit this page
 and its test fonts. Manual IME/caret checks will also be needed for the final
 editable border implementation.
+
+### M0/M1 local acceptance and follow-up checklist
+
+- [x] Native Windows build boots; five routes and chrome theme work.
+- [x] Real picker loads a TTF and OTF; magic detection is independent of extension.
+- [x] Bad files, unsupported WOFF/WOFF2/TTC, and browser-only use have visible errors.
+- [x] File reads reject unselected paths; cancelling or a failed load retains the active font.
+- [x] Display Box edits plain text; long paragraphs scroll without truncation.
+- [x] Size, line height, spacing, alignment, foreground and background update live.
+- [x] Four guides use canvas engine metrics/H/x measurements and follow size/line height/scroll.
+- [x] App theme does not change box colours or guide colour; box presets do not change app theme.
+- [x] Controls/Info tabs retain fixed width and support keyboard tab navigation.
+- [x] Normal bundles exclude the opt-in spike page and its test-font fixtures.
+- [x] No CI workflow implementation; all scenario commits use `[skip ci]`.
+- [ ] Repeat native build, picker, control, theme and stroke checks on macOS.
+- [ ] Repeat native build, picker, control, theme and stroke checks on Linux.
+- [ ] Full manual IME/composition, clipboard, and assistive-technology checks on all hosts.
+- [ ] Final three-platform stroke decision before Scenario 14.
+
+[Windows Tester reference](evidence/tester-windows-webview2.png) is captured from
+the real WebView2 build. The Info panel explicitly defers parsed metadata to
+Scenario 4; multi-font persistence and sample presets remain later scenarios.
 
 ---
 

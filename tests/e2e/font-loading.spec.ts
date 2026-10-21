@@ -5,7 +5,7 @@ for (const file of ["NotoSans.ttf", "SourceSerif4-Regular.otf"]) {
   test(`native pipeline registers and renders ${file}`, async ({ page }) => {
     await mockPicker(page, file);
     await loadFont(page);
-    const preview = page.getByLabel("Font preview");
+    const preview = page.getByRole("textbox", { name: "Display text" });
     await expect(preview).toBeVisible();
     const family = await preview.evaluate((node) => getComputedStyle(node).fontFamily.replaceAll('"', ""));
     expect(family).toMatch(/^borno_.+_[a-f0-9]{64}$/);
@@ -19,7 +19,7 @@ for (const file of ["NotoSans.ttf", "SourceSerif4-Regular.otf"]) {
 test("sniffs bytes instead of trusting the extension", async ({ page }) => {
   await mockPicker(page, "SourceSerif4-Regular.otf", "misleading.woff2");
   await loadFont(page);
-  await expect(page.getByLabel("Font preview")).toContainText("misleading");
+  await expect(page.getByRole("textbox", { name: "Display text" })).toHaveValue("misleading");
 });
 
 for (const [name, bytes, error] of [
@@ -33,7 +33,7 @@ for (const [name, bytes, error] of [
     await mockPicker(page, [...bytes]);
     await loadFont(page);
     await expect(page.getByRole("alert")).toContainText(error);
-    await expect(page.getByLabel("Font preview")).toHaveCount(0);
+    await expect(page.getByRole("textbox", { name: "Display text" })).toHaveCount(0);
   });
 }
 

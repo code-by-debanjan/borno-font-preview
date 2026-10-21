@@ -49,6 +49,28 @@ canonical paths returned by the picker in this session and capped at 64 MiB.
 Font bytes cross IPC as binary, not a JSON array. Browser-only development
 explains that the native picker requires the desktop app.
 
+## Display Box (scenario 2)
+
+Type or paste into the native textarea. Controls update font size (8–200 px),
+line height (0.80–3.00), letter spacing (-5–20 px), alignment and both colours.
+The Display Box's Light/Dark buttons select its own foreground/background presets
+without changing app chrome; choosing a preset replaces custom box colours.
+Changing app chrome preserves the box's colours and guide-line colour.
+
+Cap height, x-height, baseline and descender guides are measured from the loaded
+font through canvas and drawn behind the first text line. They follow size,
+line-height and scrolling. All loaded-font text styles come from
+`useDisplayStyle()` inside the isolated `DisplayBox/` component folder.
+Text/settings survive screen navigation in this session and are keyed by content
+hash; disk persistence is not implemented until scenario 5.
+
+The Info tab currently shows file/format only. Parsed metadata, samples,
+multi-font comparison, variable axes, border and shadow are deliberately deferred
+to their roadmap scenarios.
+
+The Windows native font smoke script also checks the Display Box and captures
+[the current native UI](docs/evidence/tester-windows-webview2.png).
+
 ## Delivery scope
 
 Implementing M0 (S-A, S-B, S-C) and M1 (scenarios 0–2), in that order, with a

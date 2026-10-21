@@ -305,6 +305,11 @@ Implementation baseline for scenarios 0–2:
 - UI fonts are bundled offline with full OFL licenses and credits in Settings.
   This limited license surface is restored as required by the technical guide;
   the general About dialog remains deferred.
+- Display Box guide/focus blue is scoped to the box's own theme, so changing
+  chrome cannot make guides low-contrast on an independently themed preview.
+- Box Light/Dark buttons apply the corresponding foreground/background presets.
+  Independent colour pickers can override either afterwards; app theme never
+  resets them.
 
 | # | Decision | Owner |
 |---|---|---|
