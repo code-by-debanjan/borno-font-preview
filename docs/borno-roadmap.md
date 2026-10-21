@@ -18,6 +18,7 @@ the next begins. CI implementation is explicitly deferred; no workflows are adde
 |---|---|---|
 | S-A | Windows debug native build, core unit test, Vite/TypeScript build passed. Real WebView2 155.0.4283.62 button returned `WASM: 2 + 3 = 5 \| Tauri native command ready`. | macOS, Linux |
 | S-B | Selected `wuff` 0.2.9 (MIT, pure Rust, Rust 1.85+). Native tests and actual WASM execution decode Noto Sans WOFF/WOFF2 to valid SFNT directories (15/16 tables). | macOS, Linux |
+| S-C | Real Windows WebView2 comparison captured and inspected: 12 cases per technique, five locally loaded font families, 12px opaque/translucent strokes, variable weight, Bengali, Arabic, wrapping. | macOS/WKWebView and Linux/WebKitGTK screenshots and final Option A qualification |
 
 The HTML mockup referenced by these docs was not supplied. `DESIGN.md` is the
 available visual baseline. Native-webview checks are not inferred from browser
@@ -37,6 +38,29 @@ upstream CMake conformance harness. These are not blockers for the two fixtures,
 but broader malformed/transformed corpus testing and resource limits remain
 required before production WOFF decoding. Encoding issues #2/#3 are irrelevant.
 No claim of universal decoder conformance is made.
+
+### S-C rendering decision (provisional)
+
+[Windows reference screenshot](evidence/stroke-windows-webview2.png) was captured
+in WebView2 155.0.4283.62, not Playwright Chromium. On this runtime the single and
+layered variants visually agree: foreground fill is not painted over, translucency
+is visible, and joining/wrapping remain intact. Stroke can still grow into small
+counters from their boundaries; painting behind the fill does not remove that
+geometric property of a centered stroke.
+
+**Do not qualify Option A for release yet.** Its required three-platform check is
+not complete. Retain Option B as the conservative fallback for Scenario 14.
+Scenario 2 will use a native editable textarea and separate SVG guide layer,
+with all typography styles in one hook and DOM isolated in `DisplayBox/`, so
+either implementation stays local to that folder.
+
+To reproduce on Windows: set `BORNO_SPIKES=1`, run
+`npm run tauri build -- --debug --no-bundle`, launch the executable with WebView2
+remote debugging on port 9223, then run `node scripts/check-stroke-webview.mjs`.
+For macOS/Linux, build the same opt-in page and inspect `/spikes/stroke/index.html`
+in the actual native webview; capture the same cases. Normal builds omit this page
+and its test fonts. Manual IME/caret checks will also be needed for the final
+editable border implementation.
 
 ---
 
