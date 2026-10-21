@@ -20,6 +20,8 @@ before development and production builds; do not edit or commit generated files.
 ```sh
 npm run build
 cargo test -p borno-core
+npm test
+npm run test:e2e
 npm run tauri build -- --no-bundle
 ```
 
@@ -27,6 +29,8 @@ For Windows-only native smoke checks, launch the debug executable with
 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9223`, then run
 `node scripts/check-webview.mjs`. This connects to the real WebView2 instance,
 not Playwright's Chromium. Do not enable remote debugging for normal use.
+Install Playwright's browser with `npx playwright install chromium` if it is
+missing. The native smoke script checks all shell routes and live theme changes.
 
 ## Delivery scope
 

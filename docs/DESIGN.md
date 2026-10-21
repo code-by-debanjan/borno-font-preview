@@ -295,6 +295,17 @@ Elevation: none. There are no floating layers in v1. If a popover or dialog is e
 
 ## 11. Open decisions
 
+Implementation baseline for scenarios 0–2:
+- Minimum window is 960 × 640, with the persistent 64px rail and fixed side panel.
+- Required labels and inactive icons use `--text-dim`, not low-contrast `--text-faint`.
+- Small action text uses a separate dark-theme `--action-text: #ED9188`; action
+  borders/fills retain the approved `--accent`. Light theme uses `#B03A32`.
+- Focus rings use the proposed 2px `--accent-2` outline with a 2px offset.
+- Initial theme respects the OS's explicit light preference, otherwise dark.
+- UI fonts are bundled offline with full OFL licenses and credits in Settings.
+  This limited license surface is restored as required by the technical guide;
+  the general About dialog remains deferred.
+
 | # | Decision | Owner |
 |---|---|---|
 | 1 | Accessible red for small text in dark theme (§2.2) | Design |

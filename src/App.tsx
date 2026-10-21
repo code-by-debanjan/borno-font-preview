@@ -1,32 +1,42 @@
-import { useState } from "react";
-import { isTauri } from "@tauri-apps/api/core";
-import { runToolchainProbe } from "./data/fontApi";
+import { useEffect } from "react";
+import { HashRouter, Route, Routes } from "react-router-dom";
+import { Rail } from "./components/Rail";
+import { PillSwitch } from "./components/PillSwitch";
+import { useTheme } from "./core/theme/theme";
+import { Home } from "./screens/home/Home";
+import { Tester } from "./screens/tester/Tester";
+import { Settings } from "./screens/settings/Settings";
 import "./App.css";
 
 export default function App() {
-  const [result, setResult] = useState("");
-  const [error, setError] = useState("");
-
-  async function probe() {
-    setError("");
-    try {
-      setResult(await runToolchainProbe());
-    } catch (error) {
-      setError(`Toolchain check failed: ${String(error)}`);
-    }
-  }
+  const { theme, setTheme } = useTheme();
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
   return (
-    <main className="spike">
-      <h1>Borno Font Preview</h1>
-      <p>Tauri + Rust + React toolchain spike</p>
-      {isTauri() ? (
-        <button onClick={probe}>Check toolchain</button>
-      ) : (
-        <p>Open the desktop app with npm run tauri dev to check native IPC.</p>
-      )}
-      <output aria-live="polite">{result}</output>
-      {error && <p role="alert">{error}</p>}
-    </main>
+    <HashRouter>
+      <div className="app-shell">
+        <Rail />
+        <div className="workspace">
+          <header className="topbar">
+            <span className="app-name">Borno <span>Font Preview</span></span>
+            <div className="theme-control">
+              <span>Light app theme</span>
+              <PillSwitch label="Light app theme" checked={theme === "light"}
+                onChange={(light) => setTheme(light ? "light" : "dark")} />
+            </div>
+          </header>
+          <main>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/tester" element={<Tester />} />
+              <Route path="/compare" element={<section className="screen"><h1>Compare</h1><p>Font comparison arrives in scenario 9.</p></section>} />
+              <Route path="/specimen" element={<section className="screen"><h1>Specimen</h1><p>The size waterfall arrives in scenario 9.</p></section>} />
+              <Route path="/settings" element={<Settings />} />
+              <Route path="*" element={<section className="screen"><h1>Screen not found</h1><p>Choose a screen from the navigation rail.</p></section>} />
+            </Routes>
+          </main>
+        </div>
+      </div>
+    </HashRouter>
   );
 }

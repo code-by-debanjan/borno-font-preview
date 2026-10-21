@@ -19,6 +19,7 @@ the next begins. CI implementation is explicitly deferred; no workflows are adde
 | S-A | Windows debug native build, core unit test, Vite/TypeScript build passed. Real WebView2 155.0.4283.62 button returned `WASM: 2 + 3 = 5 \| Tauri native command ready`. | macOS, Linux |
 | S-B | Selected `wuff` 0.2.9 (MIT, pure Rust, Rust 1.85+). Native tests and actual WASM execution decode Noto Sans WOFF/WOFF2 to valid SFNT directories (15/16 tables). | macOS, Linux |
 | S-C | Real Windows WebView2 comparison captured and inspected: 12 cases per technique, five locally loaded font families, 12px opaque/translucent strokes, variable weight, Bengali, Arabic, wrapping. | macOS/WKWebView and Linux/WebKitGTK screenshots and final Option A qualification |
+| 0 | Offline shell, five rail routes, theme switch, reusable chip/switch/segments, locally bundled Fraunces/Inter/Plex Mono with Settings credits. Two unit and two browser tests pass; real WebView2 navigation/theme and native debug build pass. | macOS, Linux |
 
 The HTML mockup referenced by these docs was not supplied. `DESIGN.md` is the
 available visual baseline. Native-webview checks are not inferred from browser
