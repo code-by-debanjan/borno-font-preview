@@ -1,0 +1,6 @@
+:root { font-family: system-ui, sans-serif; color: #edece7; background: #14161a; }
+body { margin: 0; }
+.spike { max-width: 60rem; margin: 4rem auto; padding: 2rem; }
+button { padding: .75rem 1rem; cursor: pointer; }
+output { display: block; margin-top: 1rem; }
+[role="alert"] { color: #efb5ae; }

@@ -1,1 +1,41 @@
-# font-tester-web
+# Borno Font Preview
+
+Offline desktop font proofing with Tauri 2, React, TypeScript and a pure Rust
+`borno-core` crate compiled to WebAssembly.
+
+## Development
+
+Install Node.js 24+, Rust stable, the `wasm32-unknown-unknown` Rust target, and
+the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS.
+On Windows this includes MSVC C++ build tools and WebView2.
+
+```sh
+npm ci
+npm run tauri dev
+```
+
+`wasm-pack` is a pinned local development dependency. WASM bindings are generated
+before development and production builds; do not edit or commit generated files.
+
+```sh
+npm run build
+cargo test -p borno-core
+npm run tauri build -- --no-bundle
+```
+
+For Windows-only native smoke checks, launch the debug executable with
+`WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9223`, then run
+`node scripts/check-webview.mjs`. This connects to the real WebView2 instance,
+not Playwright's Chromium. Do not enable remote debugging for normal use.
+
+## Delivery scope
+
+Implementing M0 (S-A, S-B, S-C) and M1 (scenarios 0–2), in that order, with a
+separate validated commit and push per scenario. See [roadmap](docs/borno-roadmap.md),
+[technical guide](docs/borno-technical-guide-tauri.md) and [design](docs/DESIGN.md).
+The referenced HTML mockup was not supplied; the design document is the visual
+baseline.
+
+**CI is intentionally not configured.** Scenario commits use `[skip ci]`; do not
+add or enable GitHub Actions until explicitly requested. Local tests/builds remain
+required. macOS/Linux native checks are pending until those hosts are available.
