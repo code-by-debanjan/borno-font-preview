@@ -40,3 +40,22 @@ for (const [file, sample] of [
     if (sample === "Arabic") await expect(page.getByRole("textbox", { name: "Display text" })).toHaveAttribute("dir", "rtl");
   });
 }
+
+for (const [file, script, text] of [
+  ["noto-sans-devanagari-proof.ttf", "Devanagari", "नमस्ते"],
+  ["noto-sans-sc-proof.ttf", "CJK", "你好世界"],
+] as const) {
+  test(`${script} proof shapes without fallback with both effects`, async ({ page }) => {
+    await mockPicker(page, file);
+    await loadFont(page);
+    const input = page.getByRole("textbox", { name: "Display text" });
+    await input.fill(text);
+    await expect(page.getByRole("alert")).toHaveCount(0);
+    await expect(input).toHaveAttribute("dir", "ltr");
+    await page.getByRole("switch", { name: "Border", exact: true }).click();
+    await page.getByRole("switch", { name: "Shadow", exact: true }).click();
+    await expect(page.locator(".fill-layer")).toHaveText(text);
+    expect(await page.locator(".fill-layer").evaluate((node) => getComputedStyle(node).fontFamily))
+      .toBe(await input.evaluate((node) => getComputedStyle(node).fontFamily));
+  });
+}

@@ -1,16 +1,5 @@
-import { expect, test, type Locator } from "@playwright/test";
-import { loadFont, mockPicker } from "./font-helpers";
-
-async function setColor(input: Locator, color: string) {
-  await input.evaluate((element, value) => {
-    if (!(element instanceof HTMLInputElement)) throw new Error("Expected color input");
-    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
-    if (!setter) throw new Error("Input value setter unavailable");
-    setter.call(element, value);
-    element.dispatchEvent(new Event("input", { bubbles: true }));
-    element.dispatchEvent(new Event("change", { bubbles: true }));
-  }, color);
-}
+import { expect, test } from "@playwright/test";
+import { loadFont, mockPicker, setColor } from "./font-helpers";
 
 test.beforeEach(async ({ page }) => {
   await mockPicker(page, "NotoSans.ttf");

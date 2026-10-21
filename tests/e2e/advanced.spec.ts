@@ -26,3 +26,17 @@ test("variable axes and actual OpenType controls update live and persist", async
   await expect(input).toHaveCSS("font-variation-settings", /"wght" 900/);
   await expect(input).toHaveCSS("font-feature-settings", /"liga" 0/);
 });
+
+test("long advanced controls scroll independently without moving the editor or tabs", async ({ page }) => {
+  await mockPicker(page, "NotoSans.ttf");
+  await loadFont(page);
+  const input = page.getByRole("textbox", { name: "Display text" });
+  await expect(input).toBeVisible();
+  const before = await input.boundingBox();
+  const tabBefore = await page.getByRole("tab", { name: "Controls", exact: true }).boundingBox();
+  await page.locator(".panel-content").evaluate((node) => { node.scrollTop = node.scrollHeight; });
+  await expect(page.getByRole("slider", { name: "Axis wdth", exact: true })).toBeInViewport();
+  expect(await input.boundingBox()).toEqual(before);
+  expect(await page.getByRole("tab", { name: "Controls", exact: true }).boundingBox()).toEqual(tabBefore);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(page.viewportSize()!.height);
+});

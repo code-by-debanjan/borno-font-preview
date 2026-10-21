@@ -1,6 +1,17 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
+
+export async function setColor(input: Locator, color: string) {
+  await input.evaluate((element, value) => {
+    if (!(element instanceof HTMLInputElement)) throw new Error("Expected color input");
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+    if (!setter) throw new Error("Input value setter unavailable");
+    setter.call(element, value);
+    element.dispatchEvent(new Event("input", { bubbles: true }));
+    element.dispatchEvent(new Event("change", { bubbles: true }));
+  }, color);
+}
 
 export async function mockPicker(page: Page, fixture: string | number[] | string[], pickedName?: string) {
   const names = typeof fixture === "string" ? [fixture] : typeof fixture[0] === "string" ? fixture as string[] : [];

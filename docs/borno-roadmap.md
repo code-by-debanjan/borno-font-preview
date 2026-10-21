@@ -43,6 +43,38 @@ The HTML mockup referenced by these docs was not supplied. `DESIGN.md` is the
 available visual baseline. Native-webview checks are not inferred from browser
 tests.
 
+### M0-M5 completion validation
+
+All in-scope scenarios (0-10, 14, 15) are implemented, locally validated, committed
+and pushed separately. Scenarios 11-13 are still excluded, not implicitly added.
+CI is still disabled: no Actions workflows or runs were created.
+
+- Frontend: 26 unit tests and 35 Playwright tests. Browser coverage includes
+  Latin, Bengali, Arabic, and small matched Devanagari/CJK proof fixtures.
+  The two latter fixtures do not claim coverage of entire language samples.
+- Rust: 8 core and 4 native tests. TypeScript, production Vite/WASM assets and a
+  Windows Tauri debug executable build successfully.
+- Real Windows WebView2: native multi-font picker, binary reads, metadata,
+  WOFF2/SFNT cache, loaded FontFaces, restricted-path rejection, per-font axes,
+  layered border/shadow, wrapped scroll synchronization and text editing pass.
+  Normal close exits after queued saves. A fresh process restores five stored
+  fonts, text and advanced settings from SQLite. Validation uses the isolated
+  `com.borno.fontpreview.validation` identity, never a normal user's library.
+- Native screenshots were captured and inspected:
+  [Latin](evidence/effects-windows-webview2.png),
+  [visible shadow on light](evidence/effects-light-windows-webview2.png),
+  [Arabic](evidence/effects-arabic-windows-webview2.png) and
+  [Bengali](evidence/effects-bengali-windows-webview2.png).
+  Fill remains on top; translucency and shadow are visible. Arabic joins and
+  wrapping remain intact on this runtime.
+- Long advanced controls scroll independently of the Tester stage with fixed
+  tabs and topbar. Disabling both effects restores the pre-effect textarea DOM
+  and inline typography output.
+- Remaining qualification: macOS/WKWebView, Linux/WebKitGTK, native IME,
+  assistive technologies, broader script/decoder corpus and packaging/signing.
+  Other arbitrary variable axes affect text CSS, but Canvas 2D guide measurement
+  can follow weight only; do not claim exact arbitrary-axis guide calibration.
+
 ### S-B decoder decision
 
 Use [`wuff` 0.2.9](https://crates.io/crates/wuff/0.2.9), pinned for repeatability,
@@ -69,7 +101,7 @@ geometric property of a centered stroke.
 
 **Do not qualify Option A for release yet.** Its required three-platform check is
 not complete. Retain Option B as the conservative fallback for Scenario 14.
-Scenario 2 will use a native editable textarea and separate SVG guide layer,
+Scenario 14 now implements Option B. Scenario 2 uses a native editable textarea and separate SVG guide layer,
 with all typography styles in one hook and DOM isolated in `DisplayBox/`, so
 either implementation stays local to that folder.
 
@@ -675,5 +707,5 @@ function outlineShadows(t: number, color: string): string {
 - **After Scenario 8:** Display Box renders without exceptions for Latin/Bengali/Devanagari/CJK/Arabic samples against matching Noto fixtures; RTL layout test for Arabic.
 - **After Scenario 14:** stroke renders behind the fill for at least one thickness; disabling returns an identical render to the pre-border baseline; reference screenshots per OS updated.
 - **After Scenario 15:** shadow offset correct for angles 0°/90°/180°/270°; border + shadow render all three layers in correct order.
-- **On every PR:** CI runs `cargo test`, Vitest and `tauri build` on Windows, macOS and Linux.
+- **Future, explicitly deferred:** CI would run `cargo test`, Vitest and `tauri build` on Windows, macOS and Linux. Do not enable workflows until requested; current validation is local only.
 - **Ongoing:** the manual QA checklist (one font per major script family, one variable font, one ligature font, one deliberately-incomplete-coverage font) run on all three OSes, not just one. Playwright's engines are not the Tauri webviews, so anything visual needs this manual pass.

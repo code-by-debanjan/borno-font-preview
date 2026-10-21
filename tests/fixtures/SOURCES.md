@@ -19,3 +19,14 @@ https://github.com/google/fonts/tree/main/ofl/notosans (OFL, see LICENSE).
 https://github.com/adobe-fonts/source-serif/tree/release/OTF (OFL, see
 [Source Serif license](source-serif/LICENSE.md)). These are native picker and
 FontFace fixtures, not shipped application assets.
+
+`files/noto-sans-sc-proof.ttf` and `files/noto-sans-devanagari-proof.ttf` are
+Google Fonts API subsets for the proof strings `你好世界` and `नमस्ते`.
+These deliberately tiny fixtures cover only those proofs, not the full bundled
+language samples or entire scripts. Retrieved from the public CSS endpoints
+`https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&text=你好世界`
+and
+`https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400&text=नमस्ते`.
+The returned font versions were v41 and v30 respectively. Their complete OFL
+licenses are in [Noto Sans SC](noto-sans-sc/OFL.txt) and
+[Noto Sans Devanagari](noto-sans-devanagari/OFL.txt).

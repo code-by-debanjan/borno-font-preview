@@ -49,10 +49,11 @@ p { color: var(--text-dim); line-height: 1.7; }
 .rail a:hover { color: var(--text); background: var(--panel-2); }
 .rail a[aria-current="page"] { color: var(--action-text); background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .rail a:last-child { margin-top: auto; }
-.workspace { margin-left: 4.923rem; flex: 1; min-width: 0; }
+.workspace { margin-left: 4.923rem; flex: 1; min-width: 0; height: 100vh; display: flex; flex-direction: column; }
+.workspace > main { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
 .topbar {
   min-height: 4rem; padding: .923rem 1.846rem; border-bottom: 1px solid var(--border);
-  background: var(--panel); display: flex; align-items: center; gap: .923rem; flex-wrap: wrap;
+  background: var(--panel); display: flex; align-items: center; gap: .923rem; flex-wrap: wrap; flex-shrink: 0;
 }
 .app-name { font-weight: 500; }
 .app-name span { font-weight: 400; color: var(--text-dim); margin-left: .615rem; }
@@ -86,13 +87,13 @@ p { color: var(--text-dim); line-height: 1.7; }
 .font-card { display: inline-flex; flex-direction: column; gap: 1.23rem; min-width: 18rem; padding: 1.846rem; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); text-decoration: none; }
 .font-card > span { font-size: 24px; }
 .font-card > small { color: var(--text-dim); font: .923rem var(--font-data); }
-.tester-layout { display: grid; grid-template-columns: minmax(0, 1fr) 23.077rem; min-height: calc(100vh - 4rem); }
-.tester-stage { min-width: 0; }
-.side-panel { background: var(--panel); border-left: 1px solid var(--border); }
-.panel-tabs { display: flex; border-bottom: 1px solid var(--border); }
+.tester-layout { display: grid; grid-template-columns: minmax(0, 1fr) 23.077rem; flex: 1; min-height: 0; }
+.tester-stage { min-width: 0; overflow: auto; }
+.side-panel { background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+.panel-tabs { display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0; }
 .panel-tabs button { width: 50%; border: 0; border-bottom: 2px solid transparent; padding: 1.23rem; color: var(--text-dim); background: transparent; }
 .panel-tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
-.panel-content { padding: 1.846rem; }
+.panel-content { padding: 1.846rem; flex: 1; min-height: 0; overflow: auto; }
 .controls section + section { border-top: 1px solid var(--border); padding-top: 1.23rem; margin-top: 1.846rem; }
 .controls h2 { color: var(--text-dim); font: 400 .846rem var(--font-ui); letter-spacing: .04em; margin: 0 0 1.846rem; }
 .slider-row { display: block; margin-bottom: 1.846rem; color: var(--text-dim); font-size: .923rem; }
