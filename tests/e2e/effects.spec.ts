@@ -47,3 +47,44 @@ test("layered border retains layout, editing, scroll and per-font persistence", 
   await expect(page.locator(".effect-viewport")).toHaveCount(0);
   await expect(input).toHaveAttribute("style", before!);
 });
+
+test("shadow controls, layer order and independent disabling survive restart", async ({ page }) => {
+    await mockPicker(page, ["NotoSans.ttf", "SourceSerif4-Regular.otf"]);
+    await loadFont(page);
+    const input = page.getByRole("textbox", { name: "Display text" });
+    const before = await input.getAttribute("style");
+    await expect(page.getByRole("slider", { name: "Shadow angle" })).toHaveCount(0);
+    await page.getByRole("switch", { name: "Shadow", exact: true }).click();
+    await page.getByRole("slider", { name: "Shadow angle" }).focus();
+    await page.keyboard.press("Home");
+    await expect(page.locator(".shadow-layer")).toHaveCSS("text-shadow", "rgba(0, 0, 0, 0.5) 6px 0px 8px");
+    await page.getByRole("slider", { name: "Shadow spread" }).focus();
+    await page.keyboard.press("End");
+    await expect(page.locator(".shadow-layer")).toHaveCSS("text-shadow", "rgba(0, 0, 0, 0.5) 40px 0px 8px");
+    await page.getByRole("slider", { name: "Shadow thickness" }).focus();
+    await page.keyboard.press("End");
+    await expect(page.locator(".shadow-layer")).toHaveCSS("text-shadow", "rgba(0, 0, 0, 0.5) 40px 0px 40px");
+    await page.getByRole("slider", { name: "Shadow density" }).focus();
+    await page.keyboard.press("Home");
+    await expect(page.locator(".shadow-layer")).toHaveCSS("text-shadow", "rgba(0, 0, 0, 0) 40px 0px 40px");
+    await page.getByRole("switch", { name: "Border", exact: true }).click();
+    expect(await page.locator(".effect-scroll > div").evaluateAll((nodes) => nodes.map((node) => node.className)))
+      .toEqual(["effect-layer shadow-layer", "effect-layer stroke-layer", "effect-layer fill-layer"]);
+    await expect(input).toHaveCSS("caret-color", "rgb(237, 236, 231)");
+    await page.getByRole("banner").getByRole("button", { name: "+ Load font", exact: true }).click();
+    await expect(input).toHaveValue("Source Serif 4");
+    await expect(page.locator(".shadow-layer")).toHaveCount(0);
+    await page.getByRole("banner").getByRole("button", { name: "Noto Sans", exact: true }).click();
+    await expect(page.locator(".shadow-layer")).toHaveCSS("text-shadow", "rgba(0, 0, 0, 0) 40px 0px 40px");
+    await expect.poll(() => page.evaluate(() => Object.keys(localStorage)
+      .filter((key) => key.startsWith("settings:")).some((key) =>
+        JSON.parse(localStorage.getItem(key)!).settings.shadow.spread === 40))).toBe(true);
+    await page.reload();
+    await expect(page.locator(".shadow-layer")).toHaveCSS("text-shadow", "rgba(0, 0, 0, 0) 40px 0px 40px");
+    await page.getByRole("switch", { name: "Shadow", exact: true }).click();
+    await expect(page.locator(".shadow-layer")).toHaveCount(0);
+    await expect(page.locator(".stroke-layer")).toHaveCount(1);
+    await page.getByRole("switch", { name: "Border", exact: true }).click();
+    await expect(page.locator(".effect-viewport")).toHaveCount(0);
+    await expect(input).toHaveAttribute("style", before!);
+});

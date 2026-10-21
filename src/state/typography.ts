@@ -13,6 +13,7 @@ export const DEFAULT_TYPOGRAPHY: TypographySettings = {
   enabledFeatures: ["ccmp", "locl", "rlig", "liga", "clig", "calt", "kern", "mark", "mkmk", "curs"],
   disabledFeatures: [],
   border: { enabled: false, color: "#c1443b", thickness: 2, opacity: 1 },
+  shadow: { enabled: false, color: "#000000", thickness: 8, spread: 6, density: 0.5, angle: 45 },
 };
 
 interface TypographyState {
@@ -27,6 +28,7 @@ export const useTypography = create<TypographyState>((set, get) => ({
     byFont: { ...state.byFont, [id]: {
       ...(state.byFont[id] ?? DEFAULT_TYPOGRAPHY), ...patch,
       border: { ...DEFAULT_TYPOGRAPHY.border, ...state.byFont[id]?.border, ...patch.border },
+      shadow: { ...DEFAULT_TYPOGRAPHY.shadow, ...state.byFont[id]?.shadow, ...patch.shadow },
     } },
   })),
   setBoxTheme: (id, boxTheme) => get().update(id, { boxTheme, ...BOX_COLORS[boxTheme] }),

@@ -24,6 +24,7 @@ without CI. Scenarios 11–13 remain outside the approved build.
 | 9 | Compare selects 2–4 loaded fonts, one shared text input and equal-width columns in a shared scrolling container. Specimen renders active per-font text/language/settings across an 11-step 12–96px waterfall. Three-font families, widths, scroll alignment and exact ladder sizes verified. |
 | 10 | Bounded fvar sliders and parsed optional OpenType pill switches produce centralized variation/feature CSS, persisted per font. Common features default on; unmodified script-shaping features retain engine defaults. Optional alternates default off. Static fonts omit the axis section. CSS bounds, switching and restart verified; final cross-platform visual shaping checks remain pending. |
 | 14 | Option B layered stroke/fill behind a real textarea; duplicates are aria-hidden and share centralized typography, direction, language, measured textarea width and scroll offsets. Conditional border controls (0–12px/0–1 alpha), per-font persistence and disabled baseline verified. Native Windows visual pass and macOS/Linux qualification tracked separately. |
+| 15 | Independent shadow back layer below border and fill. Conditional colour/blur/distance/opacity/angle controls, documented clockwise convention, bounded CSS math, exact cardinal-angle tests and per-font restart verified. Real-webview visual/IME qualification remains required as noted below. |
 
 Requested delivery: **Phase 0 = M0**, **Phase A = M1 (scenarios 0–2)**.
 Each scenario is validated locally, committed with `[skip ci]`, and pushed before

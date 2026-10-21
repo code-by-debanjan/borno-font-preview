@@ -31,4 +31,5 @@ export interface TypographySettings {
   enabledFeatures: string[];
   disabledFeatures: string[];
   border: { enabled: boolean; color: string; thickness: number; opacity: number };
+  shadow: { enabled: boolean; color: string; thickness: number; spread: number; density: number; angle: number };
 }

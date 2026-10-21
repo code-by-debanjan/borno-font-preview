@@ -18,7 +18,7 @@ export function DisplayBox({ font }: { font: FontAsset }) {
   const [scrollLeft, setScrollLeft] = useState(0);
   const [contentWidth, setContentWidth] = useState(0);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const { textStyle, strokeStyle, inputStyle, scope, guides, error } = useDisplayStyle(font.familyKey, settings, font.metadata);
+  const { textStyle, strokeStyle, shadowStyle, inputStyle, scope, guides, error } = useDisplayStyle(font.familyKey, settings, font.metadata);
   useLayoutEffect(() => {
     const input = inputRef.current;
     if (!input) return;
@@ -41,9 +41,10 @@ export function DisplayBox({ font }: { font: FontAsset }) {
       {error && <p role="alert" className="measurement-error">{error}</p>}
       <div className="display-surface">
         {guides && <GuideLines positions={guides} scrollTop={scrollTop} />}
-        {settings.border.enabled && <div className="effect-viewport" aria-hidden="true">
+        {(settings.border.enabled || settings.shadow.enabled) && <div className="effect-viewport" aria-hidden="true">
           <div className="effect-scroll" style={{ width: contentWidth, transform: `translate(${-scrollLeft}px, ${-scrollTop}px)` }}>
-            <div className="effect-layer stroke-layer" lang={language} dir={direction} style={strokeStyle}>{layerText}</div>
+            {settings.shadow.enabled && <div className="effect-layer shadow-layer" lang={language} dir={direction} style={shadowStyle}>{layerText}</div>}
+            {settings.border.enabled && <div className="effect-layer stroke-layer" lang={language} dir={direction} style={strokeStyle}>{layerText}</div>}
             <div className="effect-layer fill-layer" lang={language} dir={direction} style={textStyle}>{layerText}</div>
           </div>
         </div>}

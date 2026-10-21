@@ -3,7 +3,7 @@ import type { TypographySettings, FontMetadata } from "../../../../data/models";
 import { guideLinePositions } from "./guideMath";
 import { measureFont } from "./measureFont";
 import { featureSettings, variationSettings } from "../../../../core/utils/typography";
-import { borderStroke } from "./effects";
+import { borderStroke, shadowCss } from "./effects";
 
 export const BOX_PADDING = 32;
 
@@ -41,7 +41,9 @@ export function useDisplayStyle(familyKey: string, settings: TypographySettings,
   const scope: DisplayScope = { "--box-bg": settings.background, "--box-fg": settings.foreground };
   const textStyle = displayTextStyle(familyKey, settings, metadata);
   const strokeStyle: CSSProperties = { ...textStyle, color: "transparent", WebkitTextStroke: borderStroke(settings.border) };
-  const inputStyle: CSSProperties = settings.border.enabled ?
+  const shadowStyle: CSSProperties = { ...textStyle, color: "transparent", textShadow: shadowCss(settings.shadow),
+    WebkitTextStroke: settings.border.enabled ? `${Math.min(12, Math.max(0, settings.border.thickness))}px transparent` : undefined };
+  const inputStyle: CSSProperties = settings.border.enabled || settings.shadow.enabled ?
     { ...textStyle, color: "transparent", caretColor: settings.foreground } : textStyle;
-  return { textStyle, strokeStyle, inputStyle, scope, ...measurements };
+  return { textStyle, strokeStyle, shadowStyle, inputStyle, scope, ...measurements };
 }

@@ -82,6 +82,31 @@ export function ControlsTab({ fontId }: { fontId: string }) {
             onChange={(opacity) => update(fontId, { border: { ...settings.border, opacity } })} />
         </>}
       </section>
+      <section aria-label="Shadow">
+        <div className="feature-row"><h2>Shadow</h2>
+          <PillSwitch label="Shadow" checked={settings.shadow.enabled}
+            onChange={(enabled) => update(fontId, { shadow: { ...settings.shadow, enabled } })} />
+        </div>
+        {settings.shadow.enabled && <>
+          <ColorSwatch label="Shadow colour" value={settings.shadow.color}
+            onChange={(color) => update(fontId, { shadow: { ...settings.shadow, color } })} />
+          <Slider label="Shadow thickness" value={settings.shadow.thickness} min={0} max={40} step={0.1}
+            readout={`${settings.shadow.thickness.toFixed(1)} px`}
+            onChange={(thickness) => update(fontId, { shadow: { ...settings.shadow, thickness } })} />
+          <Slider label="Shadow spread" value={settings.shadow.spread} min={0} max={40} step={0.1}
+            readout={`${settings.shadow.spread.toFixed(1)} px`}
+            onChange={(spread) => update(fontId, { shadow: { ...settings.shadow, spread } })} />
+          <Slider label="Shadow density" value={settings.shadow.density} min={0} max={1} step={0.01}
+            readout={`${Math.round(settings.shadow.density * 100)}%`}
+            onChange={(density) => update(fontId, { shadow: { ...settings.shadow, density } })} />
+          <div title="0 degrees points right; increasing angles rotate clockwise.">
+            <Slider label="Shadow angle" value={settings.shadow.angle} min={0} max={360} step={1}
+              readout={`${settings.shadow.angle.toFixed(0)} deg`}
+              onChange={(angle) => update(fontId, { shadow: { ...settings.shadow, angle } })} />
+            <p>0 degrees: right; clockwise rotation.</p>
+          </div>
+        </>}
+      </section>
       {featureTags.length > 0 && <section aria-label="OpenType features">
         <h2>OpenType</h2>
         {featureTags.map((tag) => <div className="feature-row" key={tag}>
