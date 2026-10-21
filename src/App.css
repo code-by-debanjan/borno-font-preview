@@ -139,3 +139,15 @@ select:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; 
 .glyph-warning svg { flex-shrink: 0; }
 .glyph-warning button { margin-left: auto; border: 0; background: transparent; font-size: 18px; }
 .glyph-warning:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.compare-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.compare-input-label { display: block; color: var(--text-dim); }
+.compare-input { display: block; width: 100%; min-height: 6rem; resize: vertical; margin: 12px 0 24px; padding: 16px; color: var(--text); background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; }
+.compare-scroll { display: grid; height: 60vh; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+.compare-scroll:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.compare-column { min-width: 0; border-right: 1px solid var(--border); }
+.compare-column:last-child { border-right: 0; }
+.comparison-tag { position: sticky; top: 0; margin: 0; padding: 16px; background: var(--panel-2); border-bottom: 1px solid var(--border); font: .923rem var(--font-data); }
+.comparison-text { font-size: 40px; line-height: 1.4; padding: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.waterfall-row { display: grid; grid-template-columns: 5rem minmax(0, 1fr); border-top: 1px solid var(--border); }
+.size-label { padding-top: 32px; font: .923rem var(--font-data); color: var(--text-dim); }
+.waterfall-text { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }

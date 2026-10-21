@@ -10,6 +10,8 @@ import { LoadFontButton } from "./components/LoadFontButton";
 import { Chip } from "./components/Chip";
 import { useFonts } from "./state/fonts";
 import { initializeLibrary } from "./state/persistence";
+import { Compare } from "./screens/compare/Compare";
+import { Specimen } from "./screens/specimen/Specimen";
 import "./App.css";
 
 export default function App() {
@@ -48,8 +50,8 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/tester" element={<Tester />} />
-              <Route path="/compare" element={<section className="screen"><h1>Compare</h1><p>Font comparison arrives in scenario 9.</p></section>} />
-              <Route path="/specimen" element={<section className="screen"><h1>Specimen</h1><p>The size waterfall arrives in scenario 9.</p></section>} />
+              <Route path="/compare" element={<Compare />} />
+              <Route path="/specimen" element={<Specimen />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="*" element={<section className="screen"><h1>Screen not found</h1><p>Choose a screen from the navigation rail.</p></section>} />
             </Routes>
