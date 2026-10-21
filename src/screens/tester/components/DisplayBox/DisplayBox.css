@@ -1,0 +1,4 @@
+.effect-viewport { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.effect-scroll { position: relative; }
+.effect-layer { position: absolute; top: 0; left: 0; width: 100%; margin: 0; border: 0; white-space: pre-wrap; overflow-wrap: break-word; tab-size: 4; }
+.display-input::selection { background: #6c8cbf66; }

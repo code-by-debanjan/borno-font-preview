@@ -30,4 +30,5 @@ export interface TypographySettings {
   variableAxisValues: Record<string, number>;
   enabledFeatures: string[];
   disabledFeatures: string[];
+  border: { enabled: boolean; color: string; thickness: number; opacity: number };
 }

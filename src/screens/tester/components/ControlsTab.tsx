@@ -66,6 +66,22 @@ export function ControlsTab({ fontId }: { fontId: string }) {
         <ColorSwatch label="Background colour" value={settings.background}
           onChange={(background) => update(fontId, { background })} />
       </section>
+      <section aria-label="Border">
+        <div className="feature-row"><h2>Border</h2>
+          <PillSwitch label="Border" checked={settings.border.enabled}
+            onChange={(enabled) => update(fontId, { border: { ...settings.border, enabled } })} />
+        </div>
+        {settings.border.enabled && <>
+          <ColorSwatch label="Border colour" value={settings.border.color}
+            onChange={(color) => update(fontId, { border: { ...settings.border, color } })} />
+          <Slider label="Border thickness" value={settings.border.thickness} min={0} max={12} step={0.1}
+            readout={`${settings.border.thickness.toFixed(1)} px`}
+            onChange={(thickness) => update(fontId, { border: { ...settings.border, thickness } })} />
+          <Slider label="Border opacity" value={settings.border.opacity} min={0} max={1} step={0.01}
+            readout={`${Math.round(settings.border.opacity * 100)}%`}
+            onChange={(opacity) => update(fontId, { border: { ...settings.border, opacity } })} />
+        </>}
+      </section>
       {featureTags.length > 0 && <section aria-label="OpenType features">
         <h2>OpenType</h2>
         {featureTags.map((tag) => <div className="feature-row" key={tag}>

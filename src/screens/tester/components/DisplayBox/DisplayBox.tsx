@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { FontAsset } from "../../../../data/models";
 import { SegmentedControl } from "../../../../components/SegmentedControl";
 import { useDisplayText } from "../../../../state/displayText";
@@ -6,6 +6,7 @@ import { DEFAULT_TYPOGRAPHY, useTypography } from "../../../../state/typography"
 import { GuideLines } from "./GuideLines";
 import { useDisplayStyle } from "./useDisplayStyle";
 import { textDirection } from "../../../../core/utils/bidi";
+import "./DisplayBox.css";
 
 export function DisplayBox({ font }: { font: FontAsset }) {
   const text = useDisplayText((state) => state.byFont[font.id] ?? font.displayName);
@@ -14,7 +15,20 @@ export function DisplayBox({ font }: { font: FontAsset }) {
   const settings = useTypography((state) => state.byFont[font.id] ?? DEFAULT_TYPOGRAPHY);
   const setBoxTheme = useTypography((state) => state.setBoxTheme);
   const [scrollTop, setScrollTop] = useState(0);
-  const { textStyle, scope, guides, error } = useDisplayStyle(font.familyKey, settings, font.metadata);
+  const [scrollLeft, setScrollLeft] = useState(0);
+  const [contentWidth, setContentWidth] = useState(0);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const { textStyle, strokeStyle, inputStyle, scope, guides, error } = useDisplayStyle(font.familyKey, settings, font.metadata);
+  useLayoutEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    const observer = new ResizeObserver(() => setContentWidth(input.clientWidth));
+    observer.observe(input);
+    setContentWidth(input.clientWidth);
+    return () => observer.disconnect();
+  }, []);
+  const direction = textDirection(text);
+  const layerText = text.endsWith("\n") ? `${text}\u200b` : text;
 
   return (
     <div className="display-box" data-box-theme={settings.boxTheme} style={scope}>
@@ -27,13 +41,22 @@ export function DisplayBox({ font }: { font: FontAsset }) {
       {error && <p role="alert" className="measurement-error">{error}</p>}
       <div className="display-surface">
         {guides && <GuideLines positions={guides} scrollTop={scrollTop} />}
+        {settings.border.enabled && <div className="effect-viewport" aria-hidden="true">
+          <div className="effect-scroll" style={{ width: contentWidth, transform: `translate(${-scrollLeft}px, ${-scrollTop}px)` }}>
+            <div className="effect-layer stroke-layer" lang={language} dir={direction} style={strokeStyle}>{layerText}</div>
+            <div className="effect-layer fill-layer" lang={language} dir={direction} style={textStyle}>{layerText}</div>
+          </div>
+        </div>}
         <textarea
-          className="display-input" aria-label="Display text"
+          ref={inputRef} className="display-input" aria-label="Display text"
           lang={language}
-          dir={textDirection(text)}
-          style={textStyle} value={text} spellCheck={false}
+          dir={direction}
+          style={inputStyle} value={text} spellCheck={false}
           onChange={(event) => setText(font.id, event.currentTarget.value)}
-          onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
+          onScroll={(event) => {
+            setScrollTop(event.currentTarget.scrollTop);
+            setScrollLeft(event.currentTarget.scrollLeft);
+          }}
         />
       </div>
     </div>
