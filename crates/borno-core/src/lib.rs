@@ -1,6 +1,7 @@
 use wasm_bindgen::prelude::*;
 
 pub mod decoder_spike;
+pub mod sniff;
 
 #[wasm_bindgen]
 pub fn add(a: u32, b: u32) -> u32 {

@@ -20,6 +20,7 @@ the next begins. CI implementation is explicitly deferred; no workflows are adde
 | S-B | Selected `wuff` 0.2.9 (MIT, pure Rust, Rust 1.85+). Native tests and actual WASM execution decode Noto Sans WOFF/WOFF2 to valid SFNT directories (15/16 tables). | macOS, Linux |
 | S-C | Real Windows WebView2 comparison captured and inspected: 12 cases per technique, five locally loaded font families, 12px opaque/translucent strokes, variable weight, Bengali, Arabic, wrapping. | macOS/WKWebView and Linux/WebKitGTK screenshots and final Option A qualification |
 | 0 | Offline shell, five rail routes, theme switch, reusable chip/switch/segments, locally bundled Fraunces/Inter/Plex Mono with Settings credits. Two unit and two browser tests pass; real WebView2 navigation/theme and native debug build pass. | macOS, Linux |
+| 1 | Native picker and selected-path-only binary reads, WASM sniffing, SHA-256 family keys, FontFace registration/cleanup, visible errors. Seven Rust, nine frontend and eleven browser tests pass. Real Windows picker successfully loaded TTF and OTF; non-font/WOFF2 errors and unselected-path denial verified in WebView2. | macOS, Linux |
 
 The HTML mockup referenced by these docs was not supplied. `DESIGN.md` is the
 available visual baseline. Native-webview checks are not inferred from browser

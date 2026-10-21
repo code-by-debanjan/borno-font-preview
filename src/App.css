@@ -79,3 +79,11 @@ p { color: var(--text-dim); line-height: 1.7; }
 .segmented button:focus-visible { outline-offset: -3px; }
 [role="alert"] { border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); border-radius: 8px; padding: 12px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+.load-font { border-style: dashed; }
+.load-font[disabled] { cursor: progress; }
+.load-error { margin: 1.23rem 2.462rem; display: flex; align-items: center; justify-content: space-between; gap: 1.23rem; }
+.load-error button { border: 1px solid var(--border); border-radius: 999px; background: var(--panel-2); padding: 4px 12px; }
+.font-preview { padding: 2.462rem; border: 1px solid var(--border); border-radius: 8px; overflow-wrap: anywhere; }
+.font-card { display: inline-flex; flex-direction: column; gap: 1.23rem; min-width: 18rem; padding: 1.846rem; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); text-decoration: none; }
+.font-card > span { font-size: 24px; }
+.font-card > small { color: var(--text-dim); font: .923rem var(--font-data); }

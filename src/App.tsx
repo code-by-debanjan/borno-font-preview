@@ -6,10 +6,14 @@ import { useTheme } from "./core/theme/theme";
 import { Home } from "./screens/home/Home";
 import { Tester } from "./screens/tester/Tester";
 import { Settings } from "./screens/settings/Settings";
+import { LoadFontButton } from "./components/LoadFontButton";
+import { Chip } from "./components/Chip";
+import { useFonts } from "./state/fonts";
 import "./App.css";
 
 export default function App() {
   const { theme, setTheme } = useTheme();
+  const { font, error, dismissError } = useFonts();
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
   return (
@@ -18,7 +22,9 @@ export default function App() {
         <Rail />
         <div className="workspace">
           <header className="topbar">
-            <span className="app-name">Borno <span>Font Preview</span></span>
+            {font ? <Chip active>{font.displayName}</Chip> :
+              <span className="app-name">Borno <span>Font Preview</span></span>}
+            <LoadFontButton />
             <div className="theme-control">
               <span>Light app theme</span>
               <PillSwitch label="Light app theme" checked={theme === "light"}
@@ -26,6 +32,10 @@ export default function App() {
             </div>
           </header>
           <main>
+            {error && <div role="alert" className="load-error">
+              <span>{error}</span>
+              <button type="button" aria-label="Dismiss font loading error" onClick={dismissError}>Dismiss</button>
+            </div>}
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/tester" element={<Tester />} />

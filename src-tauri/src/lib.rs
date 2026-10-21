@@ -6,7 +6,14 @@ fn toolchain_status() -> &'static str {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![toolchain_status])
+        .plugin(tauri_plugin_dialog::init())
+        .manage(commands::SelectedFonts::default())
+        .invoke_handler(tauri::generate_handler![
+            toolchain_status,
+            commands::pick_font_files,
+            commands::read_font_file
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
+mod commands;

@@ -12,3 +12,10 @@ Bengali, and Noto Naskh Arabic from the corresponding Fontsource 5.3.0 packages.
 Noto Sans uses the license above. Other families' OFL licenses are in their
 named subfolders. Spike assets enter a native build **only** when explicitly
 building with `BORNO_SPIKES=1`; normal builds omit the spike entry and its fonts.
+
+`files/NotoSans.ttf` is the unmodified variable font from
+https://github.com/google/fonts/tree/main/ofl/notosans (OFL, see LICENSE).
+`files/SourceSerif4-Regular.otf` is from the release branch of
+https://github.com/adobe-fonts/source-serif/tree/release/OTF (OFL, see
+[Source Serif license](source-serif/LICENSE.md)). These are native picker and
+FontFace fixtures, not shipped application assets.
