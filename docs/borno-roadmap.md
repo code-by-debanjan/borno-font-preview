@@ -10,6 +10,12 @@
 
 ## Implementation record
 
+**Release automation update:** explicitly requested after M0-M5 delivery.
+The manual-only `release.yml` workflow accepts a version, builds Windows x64 and
+Linux x64 packages, then publishes a GitHub Release after both builds pass.
+Push/PR/tag triggers remain disabled. Earlier "CI disabled" notes below record
+the original implementation phase, not the current manual release capability.
+
 Continuation: M2–M5 (3–10, 14, 15) use the same validate/commit/push process,
 without CI. Scenarios 11–13 remain outside the approved build.
 

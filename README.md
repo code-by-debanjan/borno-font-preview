@@ -122,5 +122,28 @@ Scenarios 11-13 remain excluded by the roadmap. See the
 and [design](docs/DESIGN.md). The referenced HTML mockup was not supplied;
 the design document is the visual baseline.
 
-**CI is intentionally not configured.** Commits use `[skip ci]`; do not add or
-enable GitHub Actions until explicitly requested. Local tests/builds remain required.
+## Manual releases
+
+[Release workflow](.github/workflows/release.yml) runs **only** via Actions →
+Build and publish release → Run workflow. Ordinary pushes, tags and pull requests
+do not start Actions. Enter a unique `MAJOR.MINOR.PATCH` version without `v`.
+MSI limits major/minor to 255 and patch to 65535; prereleases are not accepted.
+
+The workflow synchronizes npm, Tauri and native Cargo versions, reserves a
+`vVERSION` source tag (without changing main), and tests/builds Windows x64 and
+Linux x64. Only after both builds pass does it publish a GitHub Release with:
+
+- Windows NSIS `.exe`, WiX `.msi`, matching `.wixpdb` installer debug symbols,
+  and a portable `.zip` (WebView2 required).
+- Linux `.deb`, `.rpm`, `.AppImage` and a portable `.tar.gz` containing the
+  AppImage. Linux native visual/IME qualification remains pending.
+- Exact tagged source `.zip` and `.tar.gz` archives and `SHA256SUMS.txt`.
+
+Packages are unsigned. `.wixpdb` is WiX installer metadata, not an application
+or Rust debugging executable. No signing or updater secrets are required.
+The version tag remains if a build fails; fix the failure and **re-run failed
+jobs** in that run rather than dispatching the same version again. To publish a
+new source revision, use a new version.
+
+CLI alternative: `gh workflow run release.yml -f version=0.1.0`.
+Local release-helper tests: `node --test scripts/release.test.mjs`.
