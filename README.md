@@ -1,149 +1,245 @@
+<div align="center">
+
 # Borno Font Preview
 
-Offline desktop font proofing with Tauri 2, React, TypeScript and a pure Rust
-`borno-core` crate compiled to WebAssembly. Fonts stay local and are never
-installed system-wide.
+### Find the right font. See every detail.
 
-## Development
+An offline desktop workspace for trying fonts, comparing letterforms, and exploring typography.
 
-Install Node.js 24+, Rust stable, the `wasm32-unknown-unknown` Rust target, and
-the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS.
-Windows requires MSVC C++ build tools and WebView2.
+**Local fonts · Live editing · Multilingual samples · No system-wide installation**
+
+[Download v0.1.0](https://github.com/code-by-debanjan/font-tester-web/releases/tag/v0.1.0) ·
+[User guide](docs/USER_GUIDE.md) ·
+[Report an issue](https://github.com/code-by-debanjan/font-tester-web/issues)
+
+</div>
+
+![Borno's Windows desktop app showing editable type, font guides, shadow controls, and OpenType options](docs/evidence/effects-light-windows-webview2.png)
+
+*Real Windows WebView2 screenshot. The preview and controls scroll independently.*
+
+---
+
+## Meet Borno
+
+Borno lets you try font files **without installing them on your computer**.
+Load a font, type your own words, and see changes immediately. Keep a local
+library, compare candidates side by side, or inspect a font at a range of sizes.
+
+It is a **desktop application**, not a hosted website. Your fonts, proof text,
+and settings stay on your device. Everyday use needs no account or backend server.
+
+| Explore | What you can do |
+|---|---|
+| **Your font library** | Load TTF, OTF, WOFF, and WOFF2 files; switch between fonts without losing their settings. |
+| **Live Tester** | Edit text, adjust size and spacing, change colours, and inspect reference guides. |
+| **Compare** | View two to four fonts in equal-width columns with one shared proof and synchronized scrolling. |
+| **Specimen** | Read your chosen text at eleven sizes, from 12 to 96 px. |
+| **Advanced typography** | Explore a variable font's axes and the optional OpenType features it provides. |
+| **Finishing touches** | Add an independent text border and shadow, with live colour and opacity controls. |
+| **Language proofing** | Try ten offline language samples, automatic text direction, and missing-glyph warnings. |
+
+## Download and install
+
+### Windows x64
+
+Open the **[v0.1.0 release page](https://github.com/code-by-debanjan/font-tester-web/releases/tag/v0.1.0)**,
+expand **Assets**, and choose the package that fits your needs:
+
+| Download | Best for | What to do |
+|---|---|---|
+| **`…x64-setup.exe`** | Most users | Run the installer and follow its prompts. |
+| **`…x64_en-US.msi`** | Users who need an MSI installer | Run the installer instead of the EXE. You do not need both. |
+| **`…windows-x64_portable.zip`** | Running without a Borno installer | Extract the entire ZIP, then open `borno.exe`. |
+
+> **Before you start**
+>
+> - Packages are currently **unsigned**. Windows may show an unknown-publisher
+>   warning. Check the download source and checksums before deciding whether to run it.
+> - Borno uses **Microsoft Edge WebView2**. The installer can obtain the runtime
+>   when needed; first-time setup may therefore need internet access. Portable
+>   builds need the runtime already installed.
+> - Portable means no Borno installation step, **not** that library data lives
+>   beside the executable. Borno still saves in your operating system's app-data location.
+
+**Other release files:** source `.zip` / `.tar.gz` archives are for developers;
+`.wixpdb` contains installer debugging metadata, not an app to launch.
+`SHA256SUMS.txt` lets you verify your downloads.
+
+### Linux and macOS
+
+Linux x64 `.deb`, `.rpm`, `.AppImage`, and portable `.tar.gz` packages built
+successfully, but **are not attached to v0.1.0 yet**. Linux native visual, input,
+and accessibility checks remain pending. No macOS installer is published.
+
+## Your first preview in a minute
+
+1. **Open Borno** and click **+ Load font**.
+2. **Select one or more font files.** Supported formats: `.ttf`, `.otf`, `.woff`, `.woff2`.
+3. In **Tester**, **type or paste your own text** into the large preview.
+4. Use **Controls** on the right to adjust size, spacing, colours, or effects.
+5. Click another font's chip along the top to switch. Borno remembers each font's
+   text and settings automatically.
+
+**Next:** load a second font and open **Compare**, or open **Specimen** to check
+readability at different sizes.
+
+> Sample buttons **replace** your current text. Copy anything you want to keep
+> before choosing a sample.
+
+[Read the step-by-step user guide →](docs/USER_GUIDE.md)
+
+## A closer look
+
+### Shape the type, not just the text
+
+Adjust the font's weight or width when it supports variable axes. Try ligatures,
+small capitals, and other available OpenType options. Add a border or shadow
+without changing the text's fill colour.
+
+![Bold Latin text with a translucent red border, a dark preview background, and reference guides](docs/evidence/effects-windows-webview2.png)
+
+*Font controls are conditional: static fonts have no axis sliders, and feature
+switches depend on the font's contents.*
+
+### Work across languages
+
+Built-in samples cover English, Spanish, Bengali, Hindi, Chinese, Arabic,
+Japanese, Russian, Greek, and Tamil. Direction follows the first strong letter
+in your text; unsupported characters produce a fallback warning.
+
+![Bengali proof text rendered with a fine red border in the Windows desktop app](docs/evidence/effects-bengali-windows-webview2.png)
+
+*A sample does not guarantee coverage. Choose a font that supports the script
+you want to inspect.*
+
+## Your work stays local
+
+- **Automatic saving:** library fonts, per-font text, typography, language hints,
+  effects, and app preferences are saved locally.
+- **No font installation:** loading a file does not install it for other apps.
+- **No telemetry or ads:** the app works offline after setup.
+- **Clear cache safely:** Settings → **Clear cache** removes decoded temporary
+  font data, not your library or saved settings.
+- **Remove deliberately:** deleting a font from the library also deletes its
+  saved proof and settings. It does **not** delete your original file on disk.
+
+See [saving and local data](docs/USER_GUIDE.md#saving-and-local-data) before
+removing fonts or moving your data.
+
+## Know the current limits
+
+- Font collections (`.ttc`) are not supported. Original and decoded fonts are
+  limited to **64 MiB** each.
+- Comparison text is separate from Tester text. Compare selections and text are
+  temporary; border and shadow apply to **Tester**, not Compare or Specimen.
+- The glyph-grid action is an **ASCII text preset**, not a full glyph browser.
+  Export, favourites, recents, and a full glyph browser are not included.
+- Guide lines reference the **first text line**. Arbitrary variable axes can
+  affect glyph metrics beyond the guide measurement's current weight support.
+- Windows native rendering and restart persistence have been checked.
+  macOS/Linux native qualification and broader manual IME and assistive-technology
+  testing are still pending.
+
+## Help and documentation
+
+| Looking for… | Start here |
+|---|---|
+| Installation, controls, and common fixes | [User guide](docs/USER_GUIDE.md) |
+| A bug report or feature request | [GitHub issues](https://github.com/code-by-debanjan/font-tester-web/issues) |
+| Architecture and implementation details | [Technical guide](docs/borno-technical-guide-tauri.md) |
+| Delivery scope and validation records | [Roadmap](docs/borno-roadmap.md) |
+| Design conventions | [Design](docs/DESIGN.md) |
+| Project licence | [MIT licence](LICENSE) |
+
+Font files have their own licences. Previewing a font does not grant permission
+to redistribute or embed it. Bundled interface-font credits are in **Settings**.
+
+---
+
+## For developers
+
+Borno uses **Tauri 2 + React + TypeScript**, with a pure-Rust font core compiled
+to WebAssembly and native SQLite persistence.
+
+<details>
+<summary><strong>Set up, run, and test locally</strong></summary>
+
+Install Node.js 24+, Rust stable, the `wasm32-unknown-unknown` target, and the
+[Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS.
+Windows requires MSVC C++ build tools and WebView2. Release CI pins Rust 1.93.1.
 
 ```sh
 npm ci
+rustup target add wasm32-unknown-unknown
 npm run tauri dev
 ```
 
-`wasm-pack` is a local development dependency. Builds regenerate WASM bindings;
-do not edit or commit generated files.
+The local `wasm-pack` dependency generates bindings before development and builds.
+Do not edit or commit generated bindings.
 
 ```sh
+npm run wasm:build
 npm test
+node --test scripts/release.test.mjs
 npm run test:e2e
 cargo test --workspace
 npm run build
 npm run tauri build -- --debug --no-bundle
 ```
 
-Install Playwright's browser with `npx playwright install chromium` if missing.
-Browser-only development explains that file selection needs the desktop app.
+If Playwright's browser is missing, run `npx playwright install chromium`.
+Browser-only UI development does not provide native file selection or storage.
+Use `npm run tauri build` for a production build with platform installers.
 
-## Features
+</details>
 
-- **Font library:** multi-file TTF, OTF, WOFF and WOFF2 import, content-hash
-  deduplication, active font chips and self-rendering Home cards. TTC collections
-  are explicitly unsupported.
-- **Persistent and offline:** SQLite stores original bytes, metadata, per-font
-  text/language/typography/effects and app preferences. Restoring re-registers
-  FontFaces; normal close waits for pending saves. Errors are visible rather
-  than silently discarding changes.
-- **Tester:** native editable textarea, wrapping and scrolling, size 8-200px,
-  line height 0.8-3, spacing -5-20px, alignment and independent foreground/background.
-  The Display Box theme is separate from app chrome; its presets replace custom
-  box colours. The control panel scrolls independently of the editor.
-- **Guides:** cap height, x-height, baseline and descender behind the first line,
-  following scrolling and typography changes. Table metrics are used only when
-  within 1px of measured engine metrics. Canvas follows variable weight; other
-  arbitrary variation axes are applied to text, but cannot be configured on
-  Canvas 2D for guide measurement.
-- **Metadata:** parsed names, styles, version, designer/manufacturer, units per em,
-  glyph count, variable axes, embedding flags, cmap coverage and OpenType tags.
-- **Language proofing:** ten bundled sample languages, reset, Lorem Ipsum and
-  ASCII grid. Samples replace text. First-strong-letter direction handles bidi;
-  missing-glyph warnings explain fallback and can be dismissed for the current text.
-- **Compare:** select two to four fonts, edit one shared proof, and scroll
-  equal-width columns together.
-- **Specimen:** active per-font proof at eleven sizes from 12 to 96px.
-- **Advanced type:** bounded fvar sliders and optional OpenType switches for
-  features actually present in the font. Unmodified script-shaping features keep
-  browser defaults. Axis values and explicit feature choices persist per font.
-- **Border and shadow:** independent switches with conditional colour/slider
-  controls. Stroke is bounded to 0-12px with independent opacity. Shadow blur
-  and distance are 0-40px, opacity 0-1, angle 0-360 degrees (0 points right,
-  clockwise positive). Layered duplicates paint shadow, stroke, then fill behind
-  the real textarea; duplicates are aria-hidden. Native caret/selection remain
-  on the input. Both disabled restores ordinary textarea rendering.
-- **Removal and cache:** delete fonts from chips by hover/focus or Delete.
-  Original bytes, settings, decoded cache and FontFace are removed together.
-  Clearing decoded cache in Settings retains the library and settings.
+<details>
+<summary><strong>Check the real Windows webview</strong></summary>
 
-All text-layer typography is centralized in
-[useDisplayStyle](src/screens/tester/components/DisplayBox/useDisplayStyle.ts).
-Layers mirror textarea content width, language, direction and scroll offsets.
-Painting behind fill does not change the centered geometry of a stroke; thick
-strokes can still grow into counters from their boundaries.
-
-## Local data and permissions
-
-The webview has no general filesystem permission. Native font reads require a
-canonical path selected through the native picker in that session. Original and
-decoded font sizes are limited to 64 MiB. Reads cross IPC as binary buffers.
-Malformed fonts return explicit errors.
-
-WOFF/WOFF2 metadata decoding uses pinned pure-Rust `wuff`; decoded SFNT is cached
-by SHA-256 under app-data. Cache-hit diagnostics contain no font bytes or user
-text. Originals and metadata live in the app-data SQLite database.
-
-## Windows native acceptance
-
-The browser suite uses mocked IPC and does not qualify native webviews.
-[The native acceptance helper](scripts/check-font-webview.mjs) exercises the
-actual picker, binary reads, FontFaces, WOFF cache, SQLite and layered effects.
-It refuses to run against the normal application identity.
+Browser tests mock native IPC; they do not qualify OS webviews.
+[The native acceptance helper](scripts/check-font-webview.mjs) checks the real
+picker, binary reads, FontFaces, WOFF cache, SQLite, effects, and restart behavior.
 
 1. Build with `npm run tauri build -- --debug --no-bundle --config scripts/native-validation.json`.
-2. Launch the resulting debug executable with
+2. Launch the debug executable with
    `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9223`.
-3. Set `BORNO_PID` to that exact process ID, then run
+3. Set `BORNO_PID` to that exact process ID and run
    `node scripts/check-font-webview.mjs` against a fresh validation profile.
-4. Close the app normally and relaunch the same binary. Set
-   `BORNO_NATIVE_RESTORE=1` and the new `BORNO_PID`, then run the helper again.
+4. Close normally and relaunch the same binary. Set `BORNO_NATIVE_RESTORE=1`,
+   update `BORNO_PID`, and run the helper again.
 
-The validation identifier is `com.borno.fontpreview.validation`; its profile is
-separate from normal app data. The helper deliberately retains test records for
-the restart pass. Do not point it at a normal library or enable remote debugging
-for normal use. [Picker automation](scripts/select-font.ps1) targets only that
-process's "Load a font" dialog.
+The helper requires the isolated `com.borno.fontpreview.validation` identity.
+It retains fixture records for the restart pass and refuses the normal app
+identity. [Picker automation](scripts/select-font.ps1) targets only the selected
+process's dialog. Never enable remote debugging for everyday use.
 
-Committed Windows screenshots include
-[Latin effects](docs/evidence/effects-windows-webview2.png),
-[light-background shadow](docs/evidence/effects-light-windows-webview2.png),
-[Arabic](docs/evidence/effects-arabic-windows-webview2.png) and
-[Bengali](docs/evidence/effects-bengali-windows-webview2.png).
-macOS/WKWebView and Linux/WebKitGTK visual qualification, manual IME and
-assistive-technology checks remain pending.
+</details>
 
-## Delivery scope
+<details>
+<summary><strong>Publish a versioned release</strong></summary>
 
-M0-M5: scenarios 0-10, 14 and 15, each validated, committed and pushed separately.
-Scenarios 11-13 remain excluded by the roadmap. See the
-[implementation record](docs/borno-roadmap.md), [technical guide](docs/borno-technical-guide-tauri.md)
-and [design](docs/DESIGN.md). The referenced HTML mockup was not supplied;
-the design document is the visual baseline.
+The [release workflow](.github/workflows/release.yml) is **manual only**.
+Ordinary pushes, tags, and pull requests do not start Actions.
 
-## Manual releases
+In GitHub, choose **Actions → Build and publish release → Run workflow**.
+Enter a unique `MAJOR.MINOR.PATCH` version without `v`; MSI limits major/minor
+to 255 and patch to 65535. Prerelease suffixes are not accepted.
 
-[Release workflow](.github/workflows/release.yml) runs **only** via Actions →
-Build and publish release → Run workflow. Ordinary pushes, tags and pull requests
-do not start Actions. Enter a unique `MAJOR.MINOR.PATCH` version without `v`.
-MSI limits major/minor to 255 and patch to 65535; prereleases are not accepted.
+The workflow synchronizes npm, Tauri, and native Cargo versions, creates a
+versioned source tag without changing `main`, and tests/builds Windows x64 and
+Linux x64. After both builds pass, it publishes installers, portable archives,
+WiX symbols, exact tagged sources, and SHA-256 checksums. Packages are unsigned;
+no signing or updater secrets are configured.
 
-The workflow synchronizes npm, Tauri and native Cargo versions, reserves a
-`vVERSION` source tag (without changing main), and tests/builds Windows x64 and
-Linux x64. Only after both builds pass does it publish a GitHub Release with:
+```sh
+gh workflow run release.yml -f version=0.2.0
+```
 
-- Windows NSIS `.exe`, WiX `.msi`, matching `.wixpdb` installer debug symbols,
-  and a portable `.zip` (WebView2 required).
-- Linux `.deb`, `.rpm`, `.AppImage` and a portable `.tar.gz` containing the
-  AppImage. Linux native visual/IME qualification remains pending.
-- Exact tagged source `.zip` and `.tar.gz` archives and `SHA256SUMS.txt`.
+A failed build leaves its reserved tag. For a transient failure, re-run the failed
+jobs; to release a corrected source revision, use a new version rather than moving
+a published tag. GitHub Actions billing/spending limits must allow the publish job.
+For v0.1.0, that job was blocked; Windows assets and sources were published via
+the CLI, and Linux upload was deferred.
 
-Packages are unsigned. `.wixpdb` is WiX installer metadata, not an application
-or Rust debugging executable. No signing or updater secrets are required.
-The version tag remains if a build fails; fix the failure and **re-run failed
-jobs** in that run rather than dispatching the same version again. To publish a
-new source revision, use a new version.
-
-CLI alternative: `gh workflow run release.yml -f version=0.1.0`.
-Local release-helper tests: `node --test scripts/release.test.mjs`.
+</details>
