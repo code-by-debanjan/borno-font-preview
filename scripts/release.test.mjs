@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { validateVersion, replacePackageVersion, setVersion } from "./release-version.mjs";
-import { requiredExtensions, collectAssets, checksums } from "./release-assets.mjs";
+import { requiredExtensions, collectAssets, checksums, assetName } from "./release-assets.mjs";
 
 test("accepts only MSI-compatible release versions", () => {
   for (const version of ["0.1.0", "1.2.3", "255.255.65535"]) assert.equal(validateVersion(version), version);
@@ -23,6 +23,8 @@ test("requires every requested installer format, including real WiX symbols", ()
   assert.deepEqual(requiredExtensions("windows-x64"), [".exe", ".msi", ".wixpdb"]);
   assert.deepEqual(requiredExtensions("linux-x64"), [".deb", ".rpm", ".AppImage"]);
   assert.throws(() => requiredExtensions("macos"));
+  assert.equal(assetName("0.1.0", "windows-x64", "Borno Font Preview.msi"),
+    "Borno_0.1.0_windows-x64_Borno.Font.Preview.msi");
 });
 
 async function inFixture(run) {

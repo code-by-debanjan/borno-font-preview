@@ -10,6 +10,10 @@ export function requiredExtensions(platform) {
   throw new Error(`Unsupported release platform: ${platform}`);
 }
 
+export function assetName(version, platform, file) {
+  return `Borno_${version}_${platform}_${basename(file).replace(/[^A-Za-z0-9._-]/g, ".")}`;
+}
+
 async function walk(directory) {
   const files = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -33,7 +37,7 @@ export async function collectAssets(version, platform) {
     if (!matches.length) throw new Error(`Required ${platform} asset missing: ${extension}`);
     const names = new Set();
     for (const file of matches) {
-      const name = `Borno_${version}_${platform}_${basename(file)}`;
+      const name = assetName(version, platform, file);
       if (names.has(name)) throw new Error(`Duplicate release filename: ${name}`);
       names.add(name);
       await copyFile(file, join("release-assets", name));
