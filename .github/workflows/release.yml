@@ -86,6 +86,8 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file \
             libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev patchelf rpm
       - run: npm ci
+      - name: Generate WASM bindings required by frontend tests
+        run: npm run wasm:build
       - name: Release script and frontend unit tests
         run: |
           node --test scripts/release.test.mjs
