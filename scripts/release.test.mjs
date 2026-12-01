@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { spawnSync } from "node:child_process";
 import { validateVersion, replacePackageVersion, setVersion } from "./release-version.mjs";
 import { requiredExtensions, collectAssets, checksums, assetName } from "./release-assets.mjs";
 
@@ -38,6 +39,31 @@ async function inFixture(run) {
     await rm(directory, { recursive: true });
   }
 }
+
+test("Windows build fails before setup or compilation when a release script is missing",
+  { skip: process.platform !== "win32" }, async () => {
+    const helper = await readFile(new URL("../powershell-scripts/build-app.ps1", import.meta.url), "utf8");
+    for (const missing of ["release-version.mjs", "release.test.mjs", "release-assets.mjs"]) {
+      await inFixture(async () => {
+        await mkdir("powershell-scripts");
+        await mkdir("scripts");
+        await writeFile("powershell-scripts/build-app.ps1", helper);
+        for (const name of ["release-version.mjs", "release.test.mjs", "release-assets.mjs"]) {
+          if (name !== missing) await writeFile(join("scripts", name), "");
+        }
+        const result = spawnSync("powershell.exe",
+          ["-NoProfile", "-NonInteractive", "-File", "powershell-scripts\\build-app.ps1", "-Version", "1.2.3"],
+          { encoding: "utf8", timeout: 30_000 });
+        assert.ifError(result.error);
+        assert.equal(result.status, 1, result.stdout + result.stderr);
+        const message = result.stderr.replace(/\s+/g, " ");
+        assert.ok(message.includes(`Required build script is missing: ${join(process.cwd(), "scripts", missing)}.`),
+          result.stderr);
+        assert.match(message, /Restore the repository's scripts folder before building/);
+        assert.deepEqual((await readdir(".")).sort(), ["powershell-scripts", "scripts"]);
+      });
+    }
+  });
 
 test("synchronizes all application version manifests before tagging", async () => {
   await inFixture(async () => {

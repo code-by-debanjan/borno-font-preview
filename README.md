@@ -192,6 +192,39 @@ If Playwright's browser is missing, run `npx playwright install chromium`.
 Browser-only UI development does not provide native file selection or storage.
 Use `npm run tauri build` for a production build with platform installers.
 
+On Windows, the [PowerShell helpers](powershell-scripts) check the local
+prerequisites, launch the desktop app, or validate and package a release:
+
+```powershell
+.\powershell-scripts\prerequisites.ps1
+.\powershell-scripts\run-app.ps1
+.\powershell-scripts\build-app.ps1 -Version 0.2.0
+```
+
+If the Tauri CLI or `wasm-pack` dependency is missing, the prerequisite helper
+automatically runs `npm ci` from the repository root, then checks again. This
+requires registry access and replaces any existing `node_modules` installation
+using the lockfile. Installation failures stop the helper with an error.
+
+The build helper updates the npm, Tauri, and native Cargo versions in your
+working tree, runs release-script, frontend, and Rust tests, then creates
+EXE/MSI installers, WiX symbols, a portable ZIP, and SHA-256 checksums in
+`release-assets`. It does not commit, tag, or publish. Omit `-Version` to be
+prompted. Rebuilding replaces matching same-version Windows packages and
+regenerates checksums; packages for other versions are preserved. Existing
+`portable` files are untouched. Only freshly built installers and WiX symbols
+are collected; conflicting same-version filenames must be moved manually.
+Leave `CARGO_TARGET_DIR` unset so the collector uses the workspace target directory.
+Keep the tracked `scripts` folder intact: the helper checks for its versioning,
+release tests, and asset collector before starting setup or compilation.
+Run `.\scripts\windows-build.test.ps1` to exercise repeat packaging and
+stale-output protection with isolated build stubs.
+
+The manual [Windows CI workflow](.github/workflows/ci-windows.yml) runs the same
+build helper and uploads packages as a 14-day Actions artifact without publishing
+a release. Run **Actions → CI (Windows) → Run workflow** and enter a version.
+The existing cross-platform release workflow remains separate and unchanged.
+
 </details>
 
 <details>
