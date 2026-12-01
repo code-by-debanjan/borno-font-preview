@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="src-tauri/icons/128x128@2x.png" alt="Borno logo" width="128">
+
 # Borno Font Preview
 
 ### Find the right font. See every detail.
