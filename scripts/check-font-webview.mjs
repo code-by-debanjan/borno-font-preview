@@ -7,7 +7,8 @@ const appPid = process.env.BORNO_PID;
 if (!appPid) throw new Error("Set BORNO_PID to the native Borno process ID.");
 const browser = await chromium.connectOverCDP("http://127.0.0.1:9223");
 try {
-  const page = browser.contexts()[0].pages().find((page) => page.url().includes("tauri.localhost"));
+  const page = browser.contexts()[0].pages().find((page) =>
+    page.url().includes("tauri.localhost") || page.url().includes("localhost"));
   if (!page) throw new Error("Borno native webview not found.");
   const identifier = await page.evaluate(() => window.__TAURI_INTERNALS__.invoke("plugin:app|identifier"));
   if (identifier !== "com.borno.fontpreview.validation")

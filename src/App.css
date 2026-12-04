@@ -41,7 +41,12 @@ p { color: var(--text-dim); line-height: 1.7; }
   display: flex; align-items: center; flex-direction: column; gap: .923rem;
   padding: 1.23rem 0; position: fixed; inset: 0 auto 0 0;
 }
-.wordmark { font: italic 400 1.846rem var(--font-voice); padding-bottom: 1.23rem; }
+.wordmark {
+  width: 3.077rem;
+  height: 3.077rem;
+  object-fit: contain;
+  margin-bottom: .307rem;
+}
 .rail a {
   display: grid; place-items: center; width: 2.77rem; height: 2.77rem;
   color: var(--text-dim); border-radius: 8px; text-decoration: none;

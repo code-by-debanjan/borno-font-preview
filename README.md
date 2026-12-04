@@ -10,7 +10,6 @@ An offline desktop workspace for trying fonts, comparing letterforms, and explor
 
 **Local fonts · Live editing · Multilingual samples · No system-wide installation**
 
-[Download v0.1.0](https://github.com/code-by-debanjan/font-tester-web/releases/tag/v0.1.0) ·
 [User guide](docs/USER_GUIDE.md) ·
 [Report an issue](https://github.com/code-by-debanjan/font-tester-web/issues)
 
@@ -18,7 +17,7 @@ An offline desktop workspace for trying fonts, comparing letterforms, and explor
 
 ![Borno's Windows desktop app showing editable type, font guides, shadow controls, and OpenType options](docs/evidence/effects-light-windows-webview2.png)
 
-*Real Windows WebView2 screenshot. The preview and controls scroll independently.*
+_Real Windows WebView2 screenshot. The preview and controls scroll independently._
 
 ---
 
@@ -31,15 +30,15 @@ library, compare candidates side by side, or inspect a font at a range of sizes.
 It is a **desktop application**, not a hosted website. Your fonts, proof text,
 and settings stay on your device. Everyday use needs no account or backend server.
 
-| Explore | What you can do |
-|---|---|
-| **Your font library** | Load TTF, OTF, WOFF, and WOFF2 files; switch between fonts without losing their settings. |
-| **Live Tester** | Edit text, adjust size and spacing, change colours, and inspect reference guides. |
-| **Compare** | View two to four fonts in equal-width columns with one shared proof and synchronized scrolling. |
-| **Specimen** | Read your chosen text at eleven sizes, from 12 to 96 px. |
-| **Advanced typography** | Explore a variable font's axes and the optional OpenType features it provides. |
-| **Finishing touches** | Add an independent text border and shadow, with live colour and opacity controls. |
-| **Language proofing** | Try ten offline language samples, automatic text direction, and missing-glyph warnings. |
+| Explore                 | What you can do                                                                                 |
+| ----------------------- | ----------------------------------------------------------------------------------------------- |
+| **Your font library**   | Load TTF, OTF, WOFF, and WOFF2 files; switch between fonts without losing their settings.       |
+| **Live Tester**         | Edit text, adjust size and spacing, change colours, and inspect reference guides.               |
+| **Compare**             | View two to four fonts in equal-width columns with one shared proof and synchronized scrolling. |
+| **Specimen**            | Read your chosen text at eleven sizes, from 12 to 96 px.                                        |
+| **Advanced typography** | Explore a variable font's axes and the optional OpenType features it provides.                  |
+| **Finishing touches**   | Add an independent text border and shadow, with live colour and opacity controls.               |
+| **Language proofing**   | Try ten offline language samples, automatic text direction, and missing-glyph warnings.         |
 
 ## Download and install
 
@@ -48,11 +47,11 @@ and settings stay on your device. Everyday use needs no account or backend serve
 Open the **[v0.1.0 release page](https://github.com/code-by-debanjan/font-tester-web/releases/tag/v0.1.0)**,
 expand **Assets**, and choose the package that fits your needs:
 
-| Download | Best for | What to do |
-|---|---|---|
-| **`…x64-setup.exe`** | Most users | Run the installer and follow its prompts. |
-| **`…x64_en-US.msi`** | Users who need an MSI installer | Run the installer instead of the EXE. You do not need both. |
-| **`…windows-x64_portable.zip`** | Running without a Borno installer | Extract the entire ZIP, then open `borno.exe`. |
+| Download                        | Best for                          | What to do                                                  |
+| ------------------------------- | --------------------------------- | ----------------------------------------------------------- |
+| **`…x64-setup.exe`**            | Most users                        | Run the installer and follow its prompts.                   |
+| **`…x64_en-US.msi`**            | Users who need an MSI installer   | Run the installer instead of the EXE. You do not need both. |
+| **`…windows-x64_portable.zip`** | Running without a Borno installer | Extract the entire ZIP, then open `borno.exe`.              |
 
 > **Before you start**
 >
@@ -101,8 +100,8 @@ without changing the text's fill colour.
 
 ![Bold Latin text with a translucent red border, a dark preview background, and reference guides](docs/evidence/effects-windows-webview2.png)
 
-*Font controls are conditional: static fonts have no axis sliders, and feature
-switches depend on the font's contents.*
+_Font controls are conditional: static fonts have no axis sliders, and feature
+switches depend on the font's contents._
 
 ### Work across languages
 
@@ -112,8 +111,8 @@ in your text; unsupported characters produce a fallback warning.
 
 ![Bengali proof text rendered with a fine red border in the Windows desktop app](docs/evidence/effects-bengali-windows-webview2.png)
 
-*A sample does not guarantee coverage. Choose a font that supports the script
-you want to inspect.*
+_A sample does not guarantee coverage. Choose a font that supports the script
+you want to inspect._
 
 ## Your work stays local
 
@@ -145,14 +144,14 @@ removing fonts or moving your data.
 
 ## Help and documentation
 
-| Looking for… | Start here |
-|---|---|
-| Installation, controls, and common fixes | [User guide](docs/USER_GUIDE.md) |
-| A bug report or feature request | [GitHub issues](https://github.com/code-by-debanjan/font-tester-web/issues) |
-| Architecture and implementation details | [Technical guide](docs/borno-technical-guide-tauri.md) |
-| Delivery scope and validation records | [Roadmap](docs/borno-roadmap.md) |
-| Design conventions | [Design](docs/DESIGN.md) |
-| Project licence | [MIT licence](LICENSE) |
+| Looking for…                             | Start here                                                                  |
+| ---------------------------------------- | --------------------------------------------------------------------------- |
+| Installation, controls, and common fixes | [User guide](docs/USER_GUIDE.md)                                            |
+| A bug report or feature request          | [GitHub issues](https://github.com/code-by-debanjan/font-tester-web/issues) |
+| Architecture and implementation details  | [Technical guide](docs/borno-technical-guide-tauri.md)                      |
+| Delivery scope and validation records    | [Roadmap](docs/borno-roadmap.md)                                            |
+| Design conventions                       | [Design](docs/DESIGN.md)                                                    |
+| Project licence                          | [MIT licence](LICENSE)                                                      |
 
 Font files have their own licences. Previewing a font does not grant permission
 to redistribute or embed it. Bundled interface-font credits are in **Settings**.
