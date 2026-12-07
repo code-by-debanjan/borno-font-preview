@@ -193,8 +193,10 @@ If Playwright's browser is missing, run `npx playwright install chromium`.
 Browser-only UI development does not provide native file selection or storage.
 Use `npm run tauri build` for a production build with platform installers.
 
-On Windows, the [PowerShell helpers](powershell-scripts) check the local
-prerequisites, launch the desktop app, or validate and package a release:
+On Windows and macOS, the [PowerShell helpers](powershell-scripts) check the
+local prerequisites, launch the desktop app, or validate and package a release.
+macOS requires [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-macos)
+and Xcode command line tools. Run these commands from PowerShell (`pwsh` on macOS):
 
 ```powershell
 .\powershell-scripts\prerequisites.ps1
@@ -208,13 +210,16 @@ requires registry access and replaces any existing `node_modules` installation
 using the lockfile. Installation failures stop the helper with an error.
 
 The build helper updates the npm, Tauri, and native Cargo versions in your
-working tree, runs release-script, frontend, and Rust tests, then creates
-EXE/MSI installers, WiX symbols, a portable ZIP, and SHA-256 checksums in
-`release-assets`. It does not commit, tag, or publish. Omit `-Version` to be
-prompted. Rebuilding replaces matching same-version Windows packages and
-regenerates checksums; packages for other versions are preserved. Existing
-`portable` files are untouched. Only freshly built installers and WiX symbols
-are collected; conflicting same-version filenames must be moved manually.
+working tree and runs release-script, frontend, and Rust tests. On Windows it
+creates EXE/MSI installers, WiX symbols, and a portable ZIP; on macOS it creates
+a DMG for the active Rust host architecture (Apple Silicon or Intel). Packages
+and SHA-256 checksums are saved in `release-assets`. macOS builds are unsigned,
+not notarized, and have not yet passed native acceptance testing. The helper does
+not commit, tag, or publish. Omit `-Version` to be prompted. Rebuilding replaces
+matching same-version packages for the current platform and regenerates checksums;
+other versions and platforms are preserved. Existing `portable` files are
+untouched. Only freshly built packages and WiX symbols are collected; conflicting
+same-version filenames must be moved manually.
 Leave `CARGO_TARGET_DIR` unset so the collector uses the workspace target directory.
 Keep the tracked `scripts` folder intact: the helper checks for its versioning,
 release tests, and asset collector before starting setup or compilation.
