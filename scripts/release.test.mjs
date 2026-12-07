@@ -23,6 +23,8 @@ test("updates exactly the app lock entry, preserving dependency versions", () =>
 test("requires every requested installer format, including real WiX symbols", () => {
   assert.deepEqual(requiredExtensions("windows-x64"), [".exe", ".msi", ".wixpdb"]);
   assert.deepEqual(requiredExtensions("linux-x64"), [".deb", ".rpm", ".AppImage"]);
+  assert.deepEqual(requiredExtensions("macos-arm64"), [".dmg"]);
+  assert.deepEqual(requiredExtensions("macos-x64"), [".dmg"]);
   assert.throws(() => requiredExtensions("macos"));
   assert.equal(assetName("0.1.0", "windows-x64", "Borno Font Preview.msi"),
     "Borno_0.1.0_windows-x64_Borno.Font.Preview.msi");
@@ -40,8 +42,11 @@ async function inFixture(run) {
   }
 }
 
-test("Windows build fails before setup or compilation when a release script is missing",
-  { skip: process.platform !== "win32" }, async () => {
+const hasBuildTestShell = process.platform === "win32" ||
+  (process.platform === "darwin" && spawnSync("pwsh", ["-NoProfile", "-Command", "exit 0"]).status === 0);
+
+test("build fails before setup or compilation when a release script is missing",
+  { skip: !hasBuildTestShell }, async () => {
     const helper = await readFile(new URL("../powershell-scripts/build-app.ps1", import.meta.url), "utf8");
     for (const missing of ["release-version.mjs", "release.test.mjs", "release-assets.mjs"]) {
       await inFixture(async () => {
@@ -51,8 +56,9 @@ test("Windows build fails before setup or compilation when a release script is m
         for (const name of ["release-version.mjs", "release.test.mjs", "release-assets.mjs"]) {
           if (name !== missing) await writeFile(join("scripts", name), "");
         }
-        const result = spawnSync("powershell.exe",
-          ["-NoProfile", "-NonInteractive", "-File", "powershell-scripts\\build-app.ps1", "-Version", "1.2.3"],
+        const shell = process.platform === "win32" ? "powershell.exe" : "pwsh";
+        const result = spawnSync(shell,
+          ["-NoProfile", "-NonInteractive", "-File", join("powershell-scripts", "build-app.ps1"), "-Version", "1.2.3"],
           { encoding: "utf8", timeout: 30_000 });
         assert.ifError(result.error);
         assert.equal(result.status, 1, result.stdout + result.stderr);
@@ -63,6 +69,26 @@ test("Windows build fails before setup or compilation when a release script is m
         assert.deepEqual((await readdir(".")).sort(), ["powershell-scripts", "scripts"]);
       });
     }
+  });
+
+  test("collects macOS DMGs for both architectures without a portable archive", async () => {
+    await inFixture(async () => {
+      await mkdir("target/release/bundle", { recursive: true });
+      await assert.rejects(collectAssets("1.2.3", "macos-arm64"), /Required macos-arm64 asset missing: \.dmg/);
+      await writeFile("target/release/bundle/Borno_1.2.3_aarch64.dmg", "disk image");
+      await collectAssets("1.2.3", "macos-arm64");
+      await rm("target/release/bundle/Borno_1.2.3_aarch64.dmg");
+      await writeFile("target/release/bundle/Borno_1.2.3_x64.dmg", "intel disk image");
+      await collectAssets("1.2.3", "macos-x64");
+      assert.deepEqual((await readdir("release-assets")).sort(), [
+        "Borno_1.2.3_macos-arm64_Borno_1.2.3_aarch64.dmg",
+        "Borno_1.2.3_macos-x64_Borno_1.2.3_x64.dmg",
+      ]);
+      assert.equal(await readFile("release-assets/Borno_1.2.3_macos-arm64_Borno_1.2.3_aarch64.dmg", "utf8"), "disk image");
+      await assert.rejects(readdir("portable"), { code: "ENOENT" });
+      await checksums();
+      assert.equal((await readFile("release-assets/SHA256SUMS.txt", "utf8")).trim().split("\n").length, 2);
+    });
   });
 
 test("synchronizes all application version manifests before tagging", async () => {

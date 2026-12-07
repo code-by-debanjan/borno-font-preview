@@ -7,6 +7,7 @@ import { validateVersion } from "./release-version.mjs";
 export function requiredExtensions(platform) {
   if (platform === "windows-x64") return [".exe", ".msi", ".wixpdb"];
   if (platform === "linux-x64") return [".deb", ".rpm", ".AppImage"];
+  if (platform === "macos-x64" || platform === "macos-arm64") return [".dmg"];
   throw new Error(`Unsupported release platform: ${platform}`);
 }
 
@@ -31,7 +32,9 @@ export async function collectAssets(version, platform) {
   // WiX emits its matching symbols in its intermediate directory, not bundle/.
   if (platform === "windows-x64") files.push(...await walk(join("target", "release", "wix")));
   await mkdir("release-assets", { recursive: true });
-  await mkdir("portable", { recursive: true });
+  if (platform === "windows-x64" || platform === "linux-x64") {
+    await mkdir("portable", { recursive: true });
+  }
   for (const extension of extensions) {
     const matches = files.filter((file) => file.endsWith(extension));
     if (!matches.length) throw new Error(`Required ${platform} asset missing: ${extension}`);
@@ -47,7 +50,7 @@ export async function collectAssets(version, platform) {
     await copyFile(join("target", "release", "borno.exe"), join("portable", "borno.exe"));
     await writeFile(join("portable", "README.txt"),
       "Borno Font Preview. Run borno.exe. Requires the Microsoft Edge WebView2 Runtime. Unsigned build.\n");
-  } else {
+  } else if (platform === "linux-x64") {
     const appImage = files.find((file) => file.endsWith(".AppImage"));
     await copyFile(appImage, join("portable", basename(appImage)));
     await writeFile(join("portable", "README.txt"),
