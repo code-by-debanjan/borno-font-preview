@@ -6,11 +6,12 @@
 
 ### Find the right font. See every detail.
 
-An offline desktop workspace for trying fonts, comparing letterforms, and exploring typography.
+A browser and desktop workspace for trying fonts, comparing letterforms, and exploring typography.
 
 **Local fonts · Live editing · Multilingual samples · No system-wide installation**
 
-[User guide](docs/USER_GUIDE.md) ·
+[Open Borno in your browser](https://code-by-debanjan.github.io/borno-font-preview/) ·
+[Desktop user guide](docs/USER_GUIDE.md) ·
 [Report an issue](https://github.com/code-by-debanjan/font-tester-web/issues)
 
 </div>
@@ -27,9 +28,9 @@ Borno lets you try font files **without installing them on your computer**.
 Load a font, type your own words, and see changes immediately. Keep a local
 library, compare candidates side by side, or inspect a font at a range of sizes.
 
-The published release is a **desktop application**; the source also supports
-running locally in a browser. Your fonts, proof text, and settings stay on your
-device. Everyday use needs no account or backend server.
+Use Borno in your **browser** or as a **desktop application**. Your fonts,
+proof text, and settings stay on your device. Everyday use needs no account or
+backend server.
 
 | Explore                 | What you can do                                                                                 |
 | ----------------------- | ----------------------------------------------------------------------------------------------- |
@@ -41,7 +42,15 @@ device. Everyday use needs no account or backend server.
 | **Finishing touches**   | Add an independent text border and shadow, with live colour and opacity controls.               |
 | **Language proofing**   | Try ten offline language samples, automatic text direction, and missing-glyph warnings.         |
 
-## Download and install
+## Open in your browser
+
+Visit **[Borno Font Preview](https://code-by-debanjan.github.io/borno-font-preview/)**
+and select **+ Load font** to choose fonts from your device. Fonts are not
+uploaded. Your library and settings are stored in the browser, separately from
+the desktop app; clearing site data or browser storage eviction can remove them.
+Opening the website requires a connection; offline website access is not configured.
+
+## Download and install the desktop app
 
 ### Windows x64
 
@@ -76,7 +85,7 @@ and accessibility checks remain pending. No macOS installer is published.
 
 ## Your first preview in a minute
 
-1. **Open Borno** and click **+ Load font**.
+1. **Open Borno** in your browser or desktop app and click **+ Load font**.
 2. **Select one or more font files.** Supported formats: `.ttf`, `.otf`, `.woff`, `.woff2`.
 3. In **Tester**, **type or paste your own text** into the large preview.
 4. Use **Controls** on the right to adjust size, spacing, colours, or effects.
@@ -89,7 +98,7 @@ readability at different sizes.
 > Sample buttons **replace** your current text. Copy anything you want to keep
 > before choosing a sample.
 
-[Read the step-by-step user guide →](docs/USER_GUIDE.md)
+[Read the desktop user guide →](docs/USER_GUIDE.md)
 
 ## A closer look
 
@@ -120,14 +129,16 @@ you want to inspect._
 - **Automatic saving:** library fonts, per-font text, typography, language hints,
   effects, and app preferences are saved locally.
 - **No font installation:** loading a file does not install it for other apps.
-- **No telemetry or ads:** the app works offline after setup.
+- **No telemetry or ads:** the desktop app works offline after setup. The website
+  requires a connection to open.
 - **Clear cache safely:** Settings → **Clear cache** removes decoded temporary
   font data, not your library or saved settings.
 - **Remove deliberately:** deleting a font from the library also deletes its
   saved proof and settings. It does **not** delete your original file on disk.
 
-See [saving and local data](docs/USER_GUIDE.md#saving-and-local-data) before
-removing fonts or moving your data.
+The [desktop saving and local data guide](docs/USER_GUIDE.md#saving-and-local-data)
+explains desktop storage. Browser storage is separate and subject to browser
+quotas and site-data clearing.
 
 ## Know the current limits
 
@@ -162,7 +173,7 @@ to redistribute or embed it. Bundled interface-font credits are in **Settings**.
 ## For developers
 
 Borno uses **Tauri 2 + React + TypeScript**, with a pure-Rust font core compiled
-to WebAssembly and native SQLite persistence.
+to WebAssembly, native SQLite persistence, and browser IndexedDB storage.
 
 <details>
 <summary><strong>Set up, run, and test locally</strong></summary>
