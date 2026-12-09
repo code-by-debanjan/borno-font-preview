@@ -3,6 +3,8 @@ import { getCore } from "./core";
 import { contentHash, familyKey } from "../core/utils/hash";
 import { registerFont, unregisterFont } from "./fontRegistry";
 import type { FontAsset, FontMetadata } from "./models";
+import { pickBrowserFonts, readBrowserFont } from "./browser/picker";
+import * as browserStorage from "./browser/storage";
 
 export async function runToolchainProbe(): Promise<string> {
   const core = await getCore();
@@ -11,19 +13,19 @@ export async function runToolchainProbe(): Promise<string> {
 }
 
 export async function clearFontCache(): Promise<void> {
-  if (!isTauri()) throw new Error("Cache clearing is available in the desktop app.");
+  if (!isTauri()) return browserStorage.clearCache();
   await invoke("clear_cache");
 }
 
-export async function pickFontFiles(): Promise<string[]> {
-  if (!isTauri()) {
-    throw new Error("The native file dialog is available in the desktop app. Run npm run tauri dev.");
-  }
+export async function pickFontFiles(): Promise<(string | File)[]> {
+  if (!isTauri()) return pickBrowserFonts();
   return invoke<string[]>("pick_font_files");
 }
 
-async function loadFile(path: string, existing: FontAsset[]): Promise<FontAsset> {
-  const bytes = new Uint8Array(await invoke<ArrayBuffer>("read_font_file", { path }));
+async function loadFile(file: string | File, existing: FontAsset[]): Promise<FontAsset> {
+  const bytes = typeof file === "string"
+    ? new Uint8Array(await invoke<ArrayBuffer>("read_font_file", { path: file }))
+    : await readBrowserFont(file);
   const id = await contentHash(bytes);
   const reused = existing.find((font) => font.id === id);
   if (reused) return reused;
@@ -35,13 +37,17 @@ async function loadFile(path: string, existing: FontAsset[]): Promise<FontAsset>
   if (kind === core.FontType.Unknown) {
     throw new Error("Unrecognized font format. Try a valid .ttf, .otf, .woff or .woff2 font file.");
   }
-  const fileName = path.split(/[\\/]/).pop() || "font";
+  const fileName = typeof file === "string" ? pathFileName(file) : file.name;
   let sfnt = bytes;
   const compressed = kind === core.FontType.Woff || kind === core.FontType.Woff2;
   if (compressed) {
-    const cached = new Uint8Array(await invoke<ArrayBuffer>("cache_get", { hash: id }));
+    const cached = isTauri() ? new Uint8Array(await invoke<ArrayBuffer>("cache_get", { hash: id }))
+      : (await browserStorage.getCache(id)) ?? new Uint8Array();
     sfnt = cached.length ? cached : new Uint8Array(core.to_sfnt(bytes));
-    if (!cached.length) await invoke("cache_put", { hash: id, bytes: Array.from(sfnt) });
+    if (!cached.length) {
+      if (isTauri()) await invoke("cache_put", { hash: id, bytes: Array.from(sfnt) });
+      else await browserStorage.putCache(id, sfnt);
+    }
   }
   const asset: FontAsset = {
     id, familyKey: familyKey(fileName, id), fileName,
@@ -56,7 +62,8 @@ async function loadFile(path: string, existing: FontAsset[]): Promise<FontAsset>
   asset.familyKey = await registerFont(asset);
   try {
     const { bytes: original, sfnt: _sfnt, ...record } = asset;
-    await invoke("save_font_record", { record, bytes: Array.from(original) });
+    if (isTauri()) await invoke("save_font_record", { record, bytes: Array.from(original) });
+    else await browserStorage.saveFont(asset);
   } catch (error) {
     unregisterFont(asset.id);
     throw error;
@@ -64,7 +71,11 @@ async function loadFile(path: string, existing: FontAsset[]): Promise<FontAsset>
   return asset;
 }
 
-export async function loadFiles(paths: string[], existing: FontAsset[] = [], onLoaded?: (font: FontAsset) => void): Promise<FontAsset[]> {
+function pathFileName(path: string): string {
+  return path.split(/[\\/]/).pop() || "font";
+}
+
+export async function loadFiles(paths: (string | File)[], existing: FontAsset[] = [], onLoaded?: (font: FontAsset) => void): Promise<FontAsset[]> {
   const result: FontAsset[] = [];
   try {
     for (const path of paths) {
@@ -79,7 +90,16 @@ export async function loadFiles(paths: string[], existing: FontAsset[] = [], onL
 }
 
 export async function restoreFonts(): Promise<FontAsset[]> {
-  if (!isTauri()) return [];
+  if (!isTauri()) {
+    const records = await browserStorage.listFonts();
+    const fonts: FontAsset[] = [];
+    for (const asset of records) {
+      if (await contentHash(asset.bytes) !== asset.id) throw new Error(`Stored font "${asset.fileName}" failed its content hash check.`);
+      asset.familyKey = await registerFont(asset);
+      fonts.push(asset);
+    }
+    return fonts;
+  }
   const records = await invoke<Omit<FontAsset, "bytes" | "sfnt">[]>("list_font_records");
   const fonts: FontAsset[] = [];
   for (const record of records) {
