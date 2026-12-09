@@ -260,6 +260,9 @@ Pages → Run workflow**, select the branch, and start it. The workflow only run
 when manually started; it builds and tests the site before deploying it. The
 deployment URL is shown in the workflow run's `github-pages` environment.
 
+The browser tab reuses the desktop app's Borno icon. Vite bundles it with the
+site and adjusts its URL for the GitHub Pages repository path.
+
 The site uses its own browser storage, separate from the desktop app and local
 development sites. Clearing site data can remove saved fonts and settings.
 
