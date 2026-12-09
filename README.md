@@ -27,8 +27,9 @@ Borno lets you try font files **without installing them on your computer**.
 Load a font, type your own words, and see changes immediately. Keep a local
 library, compare candidates side by side, or inspect a font at a range of sizes.
 
-It is a **desktop application**, not a hosted website. Your fonts, proof text,
-and settings stay on your device. Everyday use needs no account or backend server.
+The published release is a **desktop application**; the source also supports
+running locally in a browser. Your fonts, proof text, and settings stay on your
+device. Everyday use needs no account or backend server.
 
 | Explore                 | What you can do                                                                                 |
 | ----------------------- | ----------------------------------------------------------------------------------------------- |
@@ -190,8 +191,14 @@ npm run tauri build -- --debug --no-bundle
 ```
 
 If Playwright's browser is missing, run `npx playwright install chromium`.
-Browser-only UI development does not provide native file selection or storage.
-Use `npm run tauri build` for a production build with platform installers.
+For a local browser version, run `npm run dev` and open the URL printed by
+Vite (normally `http://localhost:1420`). To test the production build, run
+`npm run build`, then `npm run preview` and open its printed URL. The browser
+version uses a browser file picker and IndexedDB; it does not upload fonts.
+Browser data is separate from the desktop library, may be limited by storage
+quotas, and can be lost when site data is cleared or evicted. Wait for changes
+to save before closing the tab. Offline access to the site itself is not
+configured. Use `npm run tauri build` for platform installers.
 
 On Windows and macOS, the [PowerShell helpers](powershell-scripts) check the
 local prerequisites, launch the desktop app, or validate and package a release.
@@ -230,6 +237,20 @@ The manual [Windows CI workflow](.github/workflows/ci-windows.yml) runs the same
 build helper and uploads packages as a 14-day Actions artifact without publishing
 a release. Run **Actions → CI (Windows) → Run workflow** and enter a version.
 The existing cross-platform release workflow remains separate and unchanged.
+
+</details>
+
+<details>
+<summary><strong>Deploy the browser version to GitHub Pages</strong></summary>
+
+In the repository's **Settings → Pages**, set the source to **GitHub Actions**.
+After the workflow is on the default branch, open **Actions → Deploy Github
+Pages → Run workflow**, select the branch, and start it. The workflow only runs
+when manually started; it builds and tests the site before deploying it. The
+deployment URL is shown in the workflow run's `github-pages` environment.
+
+The site uses its own browser storage, separate from the desktop app and local
+development sites. Clearing site data can remove saved fonts and settings.
 
 </details>
 

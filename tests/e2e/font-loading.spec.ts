@@ -36,8 +36,3 @@ for (const [name, bytes, error] of [
     await expect(page.getByRole("textbox", { name: "Display text" })).toHaveCount(0);
   });
 }
-
-test("browser-only use explains the native requirement", async ({ page }) => {
-  await loadFont(page);
-  await expect(page.getByRole("alert")).toContainText("native file dialog is available in the desktop app");
-});
